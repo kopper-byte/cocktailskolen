@@ -220,8 +220,8 @@ export function ClaudeKort() {
 async function hentDelt(): Promise<string | null> {
   if (!('caches' in window)) return null;
   const c = await caches.open('delt-tekst');
-  const svar = await c.match('/delt');
-  await c.delete('/delt');
+  const svar = await c.match('./delt');
+  await c.delete('./delt');
   return svar ? svar.text() : null;
 }
 

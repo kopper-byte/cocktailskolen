@@ -3,7 +3,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const UD = process.argv[2];
 const typer = { html: 'text/html', js: 'text/javascript', css: 'text/css', png: 'image/png', webmanifest: 'application/manifest+json', woff2: 'font/woff2', txt: 'text/plain; charset=utf-8' };
-const hoveder = Object.fromEntries(fs.readFileSync('dist/_headers', 'utf8').split('\n').filter((l) => /^\s+\S/.test(l)).map((l) => { const [k, ...v] = l.trim().split(': '); return [k, v.join(': ')]; }));
+const hoveder = {};
 let nySw = false;
 const server = http.createServer((q, s) => {
   const f = 'dist' + (q.url.split('?')[0] === '/' ? '/index.html' : q.url.split('?')[0]);

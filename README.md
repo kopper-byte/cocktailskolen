@@ -2,40 +2,23 @@
 
 Dansk webapp (PWA), der lærer dig at lave cocktails. Virker offline. Ingen login, ingen server, ingen sporing.
 
-Version 2.6.0. 8 moduler med 24 lektioner, 96 opskrifter (13 kernedrinks, 59 ekstra drinks, 16 shots og 8 kander), en smagsvælger, en farvetegning af hver, barskab, Spørg Claude, egne opskrifter, ret min drink, beregner, indkøbsliste ud fra valgte drinks og logbog.
+Version 2.7.0. 8 moduler med 24 lektioner, 96 opskrifter (13 kernedrinks, 59 ekstra drinks, 16 shots og 8 kander), en smagsvælger, en farvetegning af hver, barskab, Spørg Claude, egne opskrifter, ret min drink, beregner, indkøbsliste ud fra valgte drinks og logbog.
 
-## Læg appen på Cloudflare
+## Appen på nettet
 
-Brug `cocktailskolen-app-<version>.zip`. Den indeholder den færdige app, og zip-filen skal ikke pakkes ud.
+Appen ligger på GitHub Pages: https://kopper-byte.github.io/cocktailskolen/
 
-Første gang:
+Hvert push til `main` kører testene, bygger appen og lægger den op (`.github/workflows/pages.yml`). Fejler en test, bliver den gamle version liggende. Åbn derefter appen, og tryk **Opdatér**, når beskeden vises.
 
-1. Gå til **Workers & Pages** i Cloudflares kontrolpanel.
-2. Vælg **Create application** > **Get started** > **Drag and drop your files**.
-3. Skriv projektnavnet. Det bliver til adressen `<navn>.pages.dev`. Vælg det med omhu, se nedenfor.
-4. Læg zip-filen i feltet, og vælg **Deploy site**.
-
-Ny version:
-
-1. Åbn **det samme projekt**, og vælg **Create a new deployment**.
-2. Vælg **Production**, og læg den nye zip-fil i.
-3. Åbn appen på telefonen, og tryk **Opdatér**, når beskeden vises.
+Pages skal være slået til under **Settings > Pages > Source: GitHub Actions**. Med en gratis GitHub-konto kræver det, at projektet er offentligt.
 
 Installér på telefonen: Åbn adressen i Chrome på Android, og føj siden til startskærmen fra Chromes menu.
 
 På iPhone (iOS 16 eller nyere): Åbn adressen i Safari, tryk på Del, og vælg **Føj til hjemmeskærm**. Åbn den altid fra ikonet, for appen på hjemmeskærmen har sine egne data.
 
-**Skift ikke adresse.** Det, du gemmer i appen, hører til adressen. Et nyt projektnavn giver en tom app.
+**Skift ikke navn på projektet.** Det, du gemmer i appen, hører til adressen. En ny adresse giver en tom app.
 
-Fra 2.1 er der ingen knapper til sikkerhedskopi. Rydder du Chromes data for siden, eller skifter du telefon, er barskab, logbog og egne opskrifter væk. Koden ligger stadig i `src/data/kopi.ts`, hvis knapperne skal tilbage.
-
-Trinene er fra Cloudflares dokumentation "Direct Upload", læst 23. december 2026:
-https://developers.cloudflare.com/pages/get-started/direct-upload/
-
-Byg selv zip-filen: kør `npm run build`, og pak **indholdet** af `dist/`, så `index.html` ligger øverst i filen.
-
-Cloudflare anbefaler Workers til nye sider. Pages er valgt her, fordi en zip-fil kan lægges op direkte i browseren.
-Et projekt med direkte upload kan ikke senere kobles til Git. Det kræver et nyt projekt og dermed en ny adresse.
+Der er ingen knapper til sikkerhedskopi. Rydder du browserens data for siden, eller skifter du telefon, er barskab, logbog og egne opskrifter væk. Koden ligger stadig i `src/data/kopi.ts`, hvis knapperne skal tilbage.
 
 ## Udvikling
 

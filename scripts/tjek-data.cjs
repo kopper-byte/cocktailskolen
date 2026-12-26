@@ -4,7 +4,7 @@ const lager = require('./lager.cjs');
 const { chromium } = require('playwright');
 const UD = process.argv[2];
 const typer = { html: 'text/html', js: 'text/javascript', css: 'text/css', png: 'image/png', webmanifest: 'application/manifest+json', woff2: 'font/woff2', txt: 'text/plain; charset=utf-8' };
-const hoveder = Object.fromEntries(fs.readFileSync('dist/_headers', 'utf8').split('\n').filter((l) => /^\s+\S/.test(l)).map((l) => { const [k, ...v] = l.trim().split(': '); return [k, v.join(': ')]; }));
+const hoveder = {};
 let fejl = 0; const ok = (b, t) => { if (!b) fejl++; console.log(b ? 'ok  ' : 'FEJL', t); };
 const server = http.createServer((q, s) => { const f = 'dist' + (q.url.split('?')[0] === '/' ? '/index.html' : q.url.split('?')[0]); if (!fs.existsSync(f)) return s.writeHead(404).end(); s.writeHead(200, { ...hoveder, 'Content-Type': typer[f.split('.').pop()] }).end(fs.readFileSync(f)); });
 const o = (m) => ({ navn: 'Havens gin', type: 'eget-forslag', kilde: 'https://example.com/a', metode: 'ryst', glas: 'coupe', ingredienser: [{ navn: 'gin', maengde: 50, enhed: 'ml', valgfri: false }, { navn: 'blomme', maengde: 3, enhed: 'stk', valgfri: false }], trin: ['Ryst med is i 12 sekunder.', 'Si op.'], garniture: 'mynte', allergener: [], hvorfor: 'Frisk.', ...m });

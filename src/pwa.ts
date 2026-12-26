@@ -23,7 +23,7 @@ export function startPwa() {
     }
     styret = true;
   });
-  sw.register('/sw.js')
+  sw.register('./sw.js')
     .then((reg) => {
       const tjek = () => {
         if (reg.waiting && sw.controller) {
