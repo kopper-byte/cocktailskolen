@@ -29,8 +29,6 @@ jobs:
           path: dist
 
   laeg-op:
-    # Springes over, indtil Pages er slået til under Settings > Pages.
-    if: github.event.repository.has_pages
     needs: byg
     runs-on: ubuntu-latest
     permissions:
