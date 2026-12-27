@@ -52,7 +52,7 @@
 
 * { box-sizing: border-box; margin: 0; }
 /* Grundstørrelsen: skrift og luft følger den. Trykfelter er i px og bliver ved med at være store nok. */
-html { font-size: 87.5%; background: var(--bund); -webkit-text-size-adjust: 100%; }
+html { font-size: 81.25%; background: var(--bund); -webkit-text-size-adjust: 100%; }
 body {
   color: var(--tekst);
   font: 1.15rem/1.45 var(--broed);
@@ -101,7 +101,7 @@ section p + p { margin-top: 0.75rem; }
 .bund a {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   min-width: 0; height: var(--menu);
-  color: #ffffff; font-size: min(0.93rem, 3.7vw); font-weight: 500; text-decoration: none; white-space: nowrap;
+  color: #ffffff; font-size: min(1rem, 3.7vw); font-weight: 500; text-decoration: none; white-space: nowrap;
 }
 .bund a[aria-current] { background: #f6c81e; color: #17171a; font-weight: 700; }
 .bund a:focus-visible { outline-color: #17171a; outline-offset: -4px; box-shadow: inset 0 0 0 2px #ffffff; }
@@ -154,7 +154,7 @@ section p + p { margin-top: 0.75rem; }
 .kontakt button[aria-pressed='true'] { background: var(--tekst); color: var(--bund); font-weight: 600; }
 .kontakt + .lille { margin-top: 0.75rem; }
 main > .lille:last-child { margin-top: 2.25rem; }
-.maerke { display: flex; align-items: center; gap: 0.4rem; min-height: 48px; margin-top: 0.4rem; font-size: 0.95rem; line-height: 1.4; color: var(--daempet); }
+.maerke { display: flex; align-items: center; gap: 0.4rem; min-height: 48px; margin-top: 0.4rem; font-size: 1rem; line-height: 1.4; color: var(--daempet); }
 .maerke.bekraeftet { width: fit-content; color: var(--accent); font-weight: 600; }
 
 .linje { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.4rem; }
@@ -172,12 +172,12 @@ main > .lille:last-child { margin-top: 2.25rem; }
 .maal .loes { max-width: 55%; }
 .maal .loes strong { white-space: normal; line-height: 1.25; }
 .maal.store .loes strong { font-size: 1.3rem; }
-.note { display: block; font-size: 0.95rem; color: var(--accent); }
+.note { display: block; font-size: 1rem; color: var(--accent); }
 section .maal + p + p { margin-top: 0.4rem; }
 
 .fakta { display: grid; grid-template-columns: 84px 1fr; gap: 1.25rem; padding: 1.25rem 0; border-block: 1px solid var(--streg); }
-.fakta > div { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-align: center; font-size: 0.95rem; line-height: 1.3; color: var(--accent); }
-.fakta dt { font-size: 0.95rem; color: var(--daempet); }
+.fakta > div { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-align: center; font-size: 1rem; line-height: 1.3; color: var(--accent); }
+.fakta dt { font-size: 1rem; color: var(--daempet); }
 .fakta dd + dt { margin-top: 0.6rem; }
 
 .smag > div { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0; }
@@ -266,7 +266,7 @@ dialog .knap { margin-top: 0.75rem; }
 .hylde li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.4rem 0; border-bottom: 1px solid var(--streg); }
 .varenavn { flex: 1; min-width: 0; min-height: 52px; padding: 0; border: 0; background: none; text-align: left; }
 .varenavn span { display: block; }
-.status { flex: none; min-height: 48px; min-width: 7rem; max-width: 9rem; padding: 0.3rem 0.8rem; border: 1.5px solid var(--streg); border-radius: 0; background: none; font-size: 0.95rem; line-height: 1.2; }
+.status { flex: none; min-height: 48px; min-width: 7rem; max-width: 9rem; padding: 0.3rem 0.8rem; border: 1.5px solid var(--streg); border-radius: 0; background: none; font-size: 1rem; line-height: 1.2; }
 .paaliste { flex: none; display: flex; align-items: center; gap: 0.25rem; color: var(--accent); }
 .drinks a { display: block; padding: 0.9rem 0; border-bottom: 1px solid var(--streg); text-decoration: none; }
 .drinks a > * { display: block; }
@@ -405,7 +405,7 @@ button.valgbjaelke { width: 100%; border: 0; border-radius: 0; }
 
 /* iPhone. Safari giver felter runde hjørner og egne mål, og den zoomer ind på felter under 16 px. */
 input:not([type=checkbox], [type=range], [type=file]), select, textarea { appearance: none; border-radius: 0; }
-input, select, textarea { font-size: max(16px, 1em); }
+input, select, textarea { font-size: max(16px, 1em) !important; }
 input[type='search']::-webkit-search-decoration { appearance: none; }
 input[type='date'] { min-width: 0; max-width: 100%; }
 input[type='date']::-webkit-date-and-time-value { text-align: left; }
