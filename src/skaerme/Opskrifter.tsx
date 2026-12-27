@@ -56,18 +56,16 @@ export function Opskrifter() {
       <h1 class="kun-laeser">Opskrifter</h1>
       <Hjemmeskaerm />
       <p class="intro">Sæt flueben ved det, du vil lave. Så laver appen indkøbslisten.</p>
-      <a class="knap stor" href="#/smag">
-        Find en drink efter smag
-      </a>
-      <div class="knapraekke to">
+      <div class="genveje">
+        <a class="knap" href="#/smag" aria-label="Find en drink efter smag">
+          Efter smag
+        </a>
         <a class="knap" href="#/shots">
           Shots
         </a>
         <a class="knap" href="#/kander">
           Kander
         </a>
-      </div>
-      <div class="knapraekke tre">
         <a class="knap sekundaer" href="#/barskab/mette?fra=opskrifter">
           Mettes knap
         </a>
@@ -88,7 +86,7 @@ export function Opskrifter() {
           onInput={(e) => saetSoeg(e.currentTarget.value)}
         />
       </label>
-      <div class="chips" role="group" aria-label="Vælg familie">
+      <div class="chips taette" role="group" aria-label="Vælg familie">
         <button class="chip" aria-pressed={!familie && !mild && !fri} onClick={() => { saetFamilie(null); saetMild(false); saetFri(false); }}>
           Alle
         </button>
