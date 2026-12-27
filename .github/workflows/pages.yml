@@ -40,3 +40,6 @@ jobs:
     steps:
       - id: pages
         uses: actions/deploy-pages@v5
+      # Den rå kode har ingen sw.js. Mangler den, er det ikke den færdige app, der ligger på adressen.
+      - name: Se efter, at appen svarer
+        run: curl -fsS --retry 6 --retry-delay 5 --retry-all-errors -o /dev/null "${{ steps.pages.outputs.page_url }}sw.js?v=${{ github.run_id }}"
