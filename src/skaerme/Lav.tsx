@@ -55,6 +55,7 @@ function Timer({ sek, navn, noegle }: { sek: number; navn: string; noegle: strin
     saetSlutKun(s);
   };
   const koerer = slut !== null;
+  const startet = useRef(0);
 
   useEffect(() => {
     if (slut === null) return;
@@ -80,11 +81,14 @@ function Timer({ sek, navn, noegle }: { sek: number; navn: string; noegle: strin
         class="knap sekundaer"
         onClick={() => {
           if (koerer) {
+            // Et dobbelttryk skal starte uret, ikke starte og stoppe det.
+            if (Date.now() - startet.current < 500) return;
             saetSlut(null);
             ure.delete(noegle);
             saetRest(sek);
           } else {
             saetRest(sek);
+            startet.current = Date.now();
             saetSlut(Date.now() + sek * 1000);
           }
         }}
