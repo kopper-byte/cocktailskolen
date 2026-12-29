@@ -430,5 +430,13 @@ button { border-radius: 0; }
 .genveje .knap { min-height: 48px; padding: 0.25rem; font-size: 1.05rem; line-height: 1.15; }
 .forside .soeg { margin-top: 8px; padding: 0 0.8rem; }
 .forside .soeg input { height: 48px; }
+.sortering { display: flex; align-items: center; gap: 6px; margin: 0 0 0.6rem; }
+.sortering .chip { padding: 0 0.9rem; font-size: 1.05rem; }
+.aarstal { display: grid; grid-template-columns: repeat(5, minmax(48px, 1fr)); gap: 6px; margin: 8px 0 0.6rem; }
+.aarstal .chip { padding: 0; min-width: 0; font-size: 1.05rem; }
+.aarstal .chip:last-child { grid-column-end: -1; }
+.aarstal .chip:last-child:nth-child(5n + 3) { grid-column-start: 3; }
+.tidskilde { display: flex; align-items: center; width: fit-content; min-height: 48px; padding: 0; margin: 0; }
+.tidsgruppe h2 { margin-top: 1.6rem; scroll-margin-top: 1rem; outline: none; }
 .chips.taette { gap: 6px; margin: 8px 0 0.6rem; }
 .taette .chip { flex: 1 1 auto; min-width: 48px; padding: 0 0.55rem; font-size: 1.05rem; }

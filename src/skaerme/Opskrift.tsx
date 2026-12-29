@@ -1,3 +1,4 @@
+import { tidMaerke, tider } from '../indhold/tid';
 import { useTilstand } from '../data/tilstand';
 import { findOpskrift, standardVersion } from '../indhold/opskrifter';
 import type { Opskrift as OpskriftType, Version, VersionId } from '../indhold/typer';
@@ -129,6 +130,7 @@ export function Opskrift({ rute }: { rute: Rute }) {
   for (const i of version.ingredienser)
     for (const a of varer[i.vare]!.allergener ?? []) allergener.set(a, (allergener.get(a) ?? true) && !!i.valgfri);
   const lektion = findLektion(o.lektion);
+  const tid = Object.hasOwn(tider, o.id) ? tider[o.id] : undefined;
 
   return (
     <main class="medscene">
@@ -195,6 +197,18 @@ export function Opskrift({ rute }: { rute: Rute }) {
         {id === 'alkoholfri' && !kunFri && <p class="lille daempet">Gælder den klassiske udgave, som denne er bygget over.</p>}
         <p>{o.hvorfor}</p>
       </section>
+
+      {tid && (
+        <section>
+          <h2>{tid.mode ? 'Hvornår var den på mode?' : 'Hvor gammel er den?'}</h2>
+          <p>
+            <strong>{tidMaerke(o.id)}.</strong> {tid.tekst}
+            <a class="kildelink tidskilde" href={tid.kilde} target="_blank" rel="noopener noreferrer">
+              Kilde: Difford's Guide
+            </a>
+          </p>
+        </section>
+      )}
 
       {lektion && (
         <section>
