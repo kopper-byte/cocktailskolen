@@ -41,7 +41,7 @@ export function Opskrifter() {
 
   const ord = soeg.trim().toLocaleLowerCase('da');
   const fundne = opskrifter
-    // Shots og kander har deres egne sider, men kan stadig søges frem. Efter årti er shots med, for de har også haft deres tid.
+    // Shots og kander har deres egne sider, men kan stadig søges frem. Efter årgang er shots med, når vi kender deres.
     .filter((o) => ord || (tid && Object.hasOwn(tider, o.id)) || (o.familie !== 'Shot' && o.familie !== 'Kande'))
     .filter((o) => !familie || o.familie === familie)
     .filter((o) => !fri || standardVersion(o) === 'alkoholfri')
@@ -138,12 +138,12 @@ export function Opskrifter() {
           Navn
         </button>
         <button class="chip" aria-pressed={tid} onClick={() => saetTid(true)}>
-          På mode
+          Årgang
         </button>
       </div>
       {tid && (
         <>
-          <p class="lille daempet">Ældste først. "På mode" betyder, at kilden siger, den var populær dengang. "Fra" er, hvor gammel den er. Årtierne er fra Difford's Guide og gælder mest England og USA.</p>
+          <p class="lille daempet">Efter hvornår de blev opfundet, ældste først. Årstallene er fra Difford's Guide og er holdt op mod Wikipedia. Mange er cirka, for bartendere skrev sjældent noget ned.</p>
           {grupper.length > 1 && (
             <div class="aarstal" role="group" aria-label="Hop til et årti">
               {grupper.map((g) => (
@@ -189,7 +189,7 @@ export function Opskrifter() {
         grupper.map((g) => (
           <section key={g.navn} class="tidsgruppe">
             <h2 id={`tid-${g.navn.slice(0, 4)}`} tabIndex={-1}>{g.navn}</h2>
-            {g.navn === UDEN && <p class="lille daempet">Skolens egne drinks, og dem, vi ikke har fundet en sikker kilde til.</p>}
+            {g.navn === UDEN && <p class="lille daempet">Skolens egne drinks, og dem, hvor vi ikke har fundet et sikkert årstal.</p>}
             <ul class="liste snor">{g.drinks.map(raekke)}</ul>
           </section>
         ))

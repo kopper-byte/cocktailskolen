@@ -1,10 +1,11 @@
 import { i, ml, skolen } from './skriv';
 import type { Opskrift } from './typer';
 
-// Søde, danske highballs uden citrussaft: Kongen af Danmark, Astronaut, Rom & Cola og en i samme stil.
-// De to første er kendte danske drinks uden en officiel opskrift. Opskrifterne på nettet er ikke enige om målene.
+// Søde, danske highballs uden citrussaft: Kongen af Danmark, Astronaut, Rom & Cola og flere i samme stil.
+// Kongen af Danmark, Astronaut, Brandbil, Isbjørn og Gin Hass er kendte danske drinks uden en officiel opskrift. Opskrifterne på nettet er ikke enige om målene.
 
 const BUD_NOTE = 'Der findes ingen officiel opskrift, og målene svinger fra bar til bar. Det her er skolens bud.';
+const EGEN_NOTE = 'Skolens egen blanding. Den er ikke smagt til endnu.';
 const is = 'Fyld et højt glas med is';
 
 export const roede: Opskrift[] = [
@@ -128,5 +129,214 @@ export const roede: Opskrift[] = [
     },
     udskiftninger: [{ fra: 'lys-rom', til: 'vodka', tekst: 'Mere neutral. Samme mål.', skab: 'vodka' }],
     pynt: ['mynte'], lektion: '6.1',
+  },
+  {
+    id: 'brandbil', navn: 'Brandbil', ogsaa: ['Jägermeister og rød sodavand'], ekstra: true, familie: 'Highball', svaerhed: 1,
+    smag: { sur: 1, soed: 5, bitter: 1, staerk: 2, frisk: 3 },
+    kort: 'Jägermeister og rød sodavand. Kører stærkt.',
+    hvorfor: 'Urterne i Jägermeister smager lidt af anis og lakrids. Den røde sodavand tager det bitre og giver bær.',
+    smagEfter: 'Sød først, urter bagefter. Er den for skarp, så hæld mere sodavand i.',
+    versioner: {
+      skole: {
+        ...skolen, metode: 'byg', glas: 'hoejt', garniture: 'Ingen',
+        ingredienser: [ml('jaegermeister', 30), ml('roed-sodavand', 120, { top: true })],
+        noter: [BUD_NOTE, 'Nogle kommer også vodka i. Det gør den stærkere, ikke bedre.'],
+        trin: [
+          { tekst: `${is}, og hæld Jägermeister over.`, brug: ['jaegermeister'] },
+          { tekst: 'Fyld op med kold rød sodavand, og løft én gang fra bunden.', brug: ['roed-sodavand'] },
+        ],
+      },
+      alkoholfri: {
+        ...skolen, metode: 'byg', glas: 'hoejt', garniture: 'Ingen',
+        ingredienser: [ml('sort-te', 40), ml('roed-sodavand', 120, { top: true })],
+        noter: ['Kold te giver lidt bid i stedet for urterne.'],
+        trin: [
+          { tekst: `${is}, og hæld kold te over.`, brug: ['sort-te'] },
+          { tekst: 'Fyld op med kold rød sodavand, og løft én gang fra bunden.', brug: ['roed-sodavand'] },
+        ],
+      },
+    },
+    udskiftninger: [{ fra: 'jaegermeister', til: 'Pernod', tekst: 'Så er det en Kongen af Danmark. Samme mål.', skab: 'pernod' }],
+    lektion: '6.1',
+  },
+  {
+    id: 'isbjoern', navn: 'Isbjørn', ogsaa: ['Vodka, blå curaçao og citronsodavand'], ekstra: true, familie: 'Highball', svaerhed: 1,
+    smag: { sur: 1, soed: 5, bitter: 0, staerk: 2, frisk: 4 },
+    kort: 'Blå, sød og kold. Smager af appelsin.',
+    hvorfor: 'Blå curaçao er appelsinlikør med farve i. Citronsodavanden er sød nok til at bære vodkaen.',
+    smagEfter: 'Den skal smage af appelsin og sodavand. Er den for sød, så brug 5 ml mindre likør.',
+    versioner: {
+      skole: {
+        ...skolen, metode: 'byg', glas: 'hoejt', garniture: 'Citronskal',
+        ingredienser: [ml('vodka', 30), ml('blaa-curacao', 20), ml('citronsodavand', 120, { top: true })],
+        noter: [BUD_NOTE],
+        trin: [
+          { tekst: `${is}, og hæld vodka og blå curaçao over.`, brug: ['vodka', 'blaa-curacao'] },
+          { tekst: 'Fyld op med kold citronsodavand, og løft én gang fra bunden.', brug: ['citronsodavand'] },
+          { tekst: 'Læg en citronskal på toppen.' },
+        ],
+      },
+      alkoholfri: {
+        ...skolen, metode: 'byg', glas: 'hoejt', garniture: 'Citronskal',
+        ingredienser: [ml('appelsinjuice', 30), ml('citronsodavand', 130, { top: true })],
+        noter: ['Uden likøren er den ikke blå. Appelsinen er til gengæld ægte, men den giver lidt syre.'],
+        trin: [
+          { tekst: `${is}, og hæld appelsinjuice over.`, brug: ['appelsinjuice'] },
+          { tekst: 'Fyld op med kold citronsodavand, og løft én gang fra bunden.', brug: ['citronsodavand'] },
+          { tekst: 'Læg en citronskal på toppen.' },
+        ],
+      },
+    },
+    udskiftninger: [{ fra: 'blaa-curacao', til: 'triple sec', tekst: 'Samme smag af appelsin, men ingen farve. Samme mål.', skab: 'triple-sec' }],
+    pynt: ['citron'], lektion: '6.1',
+  },
+  {
+    id: 'mild-gin-hass', navn: 'Mild Gin Hass', ogsaa: ['Gin Hass', 'Gin, mango og citronsodavand'], ekstra: true, familie: 'Highball', svaerhed: 1,
+    smag: { sur: 1, soed: 5, bitter: 0, staerk: 2, frisk: 4 },
+    kort: 'Gin, mango og citronsodavand. Uden lime.',
+    hvorfor: 'Mango er rund og sød, og sodavanden holder den let. Ginens enebær gør, at den ikke kun smager af frugt.',
+    smagEfter: 'Mango først, gin til sidst. Er den for sød, så brug 5 ml mindre sirup.',
+    versioner: {
+      skole: {
+        ...skolen, metode: 'byg', glas: 'hoejt', garniture: 'Citronskal',
+        ingredienser: [ml('gin', 40), ml('mangosirup', 20), ml('citronsodavand', 120, { top: true })],
+        noter: [BUD_NOTE, 'Den almindelige Gin Hass har limesaft i. Her er den uden, så den er mild.'],
+        trin: [
+          { tekst: `${is}, og hæld gin og mangosirup over.`, brug: ['gin', 'mangosirup'] },
+          { tekst: 'Fyld op med kold citronsodavand, og løft én gang fra bunden.', brug: ['citronsodavand'] },
+          { tekst: 'Læg en citronskal på toppen.' },
+        ],
+      },
+      alkoholfri: {
+        ...skolen, metode: 'byg', glas: 'hoejt', garniture: 'Citronskal',
+        ingredienser: [ml('mangosirup', 20), ml('citronsodavand', 150, { top: true })],
+        trin: [
+          { tekst: `${is}, og hæld mangosirup over.`, brug: ['mangosirup'] },
+          { tekst: 'Fyld op med kold citronsodavand, og løft én gang fra bunden.', brug: ['citronsodavand'] },
+          { tekst: 'Læg en citronskal på toppen.' },
+        ],
+      },
+    },
+    udskiftninger: [{ fra: 'gin', til: 'vodka', tekst: 'Mildere og mere mango. Samme mål.', skab: 'vodka' }],
+    varianter: [{ navn: 'Med lime', tekst: 'Kom 15 ml limesaft i sammen med ginen. Så er det en almindelig Gin Hass, og den er mere syrlig.' }],
+    pynt: ['citron'], lektion: '6.1',
+  },
+  {
+    id: 'vanilje-cola', navn: 'Vanilje & Cola', ogsaa: ['Vaniljevodka og cola'], ekstra: true, familie: 'Highball', svaerhed: 1,
+    smag: { sur: 1, soed: 5, bitter: 1, staerk: 2, frisk: 2 },
+    kort: 'Vaniljevodka og cola. Dessert med is i.',
+    hvorfor: 'Cola smager i forvejen lidt af vanilje og karamel. Vodkaen skruer bare op for det.',
+    smagEfter: 'Rund og sød. Er den for tung, så giv den mere is.',
+    versioner: {
+      skole: {
+        ...skolen, metode: 'byg', glas: 'hoejt', garniture: 'Ingen',
+        ingredienser: [ml('vaniljevodka', 40), ml('cola', 120, { top: true })],
+        noter: [EGEN_NOTE],
+        trin: [
+          { tekst: `${is}, og hæld vaniljevodka over.`, brug: ['vaniljevodka'] },
+          { tekst: 'Fyld op med kold cola, og løft én gang fra bunden.', brug: ['cola'] },
+        ],
+      },
+      alkoholfri: {
+        ...skolen, metode: 'byg', glas: 'hoejt', garniture: 'Ingen',
+        ingredienser: [ml('hyldeblomst', 20), ml('cola', 150, { top: true })],
+        noter: ['Hyldeblomst giver den duft, vaniljen ellers gav.'],
+        trin: [
+          { tekst: `${is}, og hæld hyldeblomstsaft over.`, brug: ['hyldeblomst'] },
+          { tekst: 'Fyld op med kold cola, og løft én gang fra bunden.', brug: ['cola'] },
+        ],
+      },
+    },
+    udskiftninger: [{ fra: 'vaniljevodka', til: 'lagret rom', tekst: 'Så er det en Rom & Cola. Samme mål.', skab: 'lagret-rom' }],
+    lektion: '6.1',
+  },
+  {
+    id: 'pernod-citron', navn: 'Pernod & Citronsodavand', ogsaa: ['Pernod og Sprite'], ekstra: true, familie: 'Highball', svaerhed: 1,
+    smag: { sur: 1, soed: 4, bitter: 0, staerk: 2, frisk: 4 },
+    kort: 'Kongen af Danmark i en lysere frakke.',
+    hvorfor: 'Anis er kraftig, og citronsodavand er let og sød. Sammen bliver det mere friskt end med den røde.',
+    smagEfter: 'Anis i næsen og sødme bagefter. Fylder anisen for meget, så hæld mere sodavand i.',
+    versioner: {
+      skole: {
+        ...skolen, metode: 'byg', glas: 'hoejt', garniture: 'Citronskal',
+        ingredienser: [ml('pernod', 30), ml('citronsodavand', 130, { top: true })],
+        noter: [EGEN_NOTE, 'Den bliver uklar, når sodavanden rammer. Det er anisen, og sådan skal det være.'],
+        trin: [
+          { tekst: `${is}, og hæld Pernod over.`, brug: ['pernod'] },
+          { tekst: 'Fyld op med kold citronsodavand, og løft én gang fra bunden.', brug: ['citronsodavand'] },
+          { tekst: 'Læg en citronskal på toppen.' },
+        ],
+      },
+      alkoholfri: {
+        ...skolen, metode: 'byg', glas: 'hoejt', garniture: 'Citronskal',
+        ingredienser: [ml('hyldeblomst', 20), ml('citronsodavand', 140, { top: true })],
+        noter: ['Uden anis. Hyldeblomst giver duften i stedet.'],
+        trin: [
+          { tekst: `${is}, og hæld hyldeblomstsaft over.`, brug: ['hyldeblomst'] },
+          { tekst: 'Fyld op med kold citronsodavand, og løft én gang fra bunden.', brug: ['citronsodavand'] },
+          { tekst: 'Læg en citronskal på toppen.' },
+        ],
+      },
+    },
+    udskiftninger: [{ fra: 'pernod', til: 'en anden pastis', tekst: 'Fx Ricard. Samme mål.' }],
+    pynt: ['citron'], lektion: '6.1',
+  },
+  {
+    id: 'limoncello-hindbaer', navn: 'Limoncello & Hindbær', ogsaa: ['Limoncello og rød sodavand'], ekstra: true, familie: 'Highball', svaerhed: 1,
+    smag: { sur: 1, soed: 5, bitter: 0, staerk: 2, frisk: 4 },
+    kort: 'Limoncello og rød sodavand.',
+    hvorfor: 'Limoncello smager af citronskal og ikke af saft. Derfor bliver den frisk uden at blive syrlig.',
+    smagEfter: 'Citron i næsen og hindbær i munden. Er den for sød, så byt lidt af sodavanden ud med danskvand.',
+    versioner: {
+      skole: {
+        ...skolen, metode: 'byg', glas: 'hoejt', garniture: 'Citronskal',
+        ingredienser: [ml('limoncello', 40), ml('roed-sodavand', 120, { top: true })],
+        noter: [EGEN_NOTE],
+        trin: [
+          { tekst: `${is}, og hæld limoncello over.`, brug: ['limoncello'] },
+          { tekst: 'Fyld op med kold rød sodavand, og løft én gang fra bunden.', brug: ['roed-sodavand'] },
+          { tekst: 'Læg en citronskal på toppen.' },
+        ],
+      },
+      alkoholfri: {
+        ...skolen, metode: 'byg', glas: 'hoejt', garniture: 'Citronskal',
+        ingredienser: [ml('citronsodavand', 80), ml('roed-sodavand', 80, { top: true })],
+        trin: [
+          { tekst: `${is}, og hæld citronsodavand over.`, brug: ['citronsodavand'] },
+          { tekst: 'Fyld op med kold rød sodavand, og løft én gang fra bunden.', brug: ['roed-sodavand'] },
+          { tekst: 'Læg en citronskal på toppen.' },
+        ],
+      },
+    },
+    udskiftninger: [{ fra: 'limoncello', til: 'vodka', tekst: 'Mindre sød og uden citron. Brug 30 ml.', skab: 'vodka' }],
+    pynt: ['citron'], lektion: '6.1',
+  },
+  {
+    id: 'fersken-hindbaer', navn: 'Fersken & Hindbær', ogsaa: ['Ferskenlikør og rød sodavand'], ekstra: true, familie: 'Highball', svaerhed: 1,
+    smag: { sur: 1, soed: 5, bitter: 0, staerk: 1, frisk: 3 },
+    kort: 'Ferskenlikør og rød sodavand. Let i procenter.',
+    hvorfor: 'Fersken og hindbær er gamle venner fra desserten. Likøren er svag, så drinken er let.',
+    smagEfter: 'Den skal smage af frugt og ikke af spiritus. Er den for sød, så giv den mere is.',
+    versioner: {
+      skole: {
+        ...skolen, metode: 'byg', glas: 'hoejt', garniture: 'Ingen',
+        ingredienser: [ml('ferskenlikoer', 50), ml('roed-sodavand', 120, { top: true })],
+        noter: [EGEN_NOTE],
+        trin: [
+          { tekst: `${is}, og hæld ferskenlikør over.`, brug: ['ferskenlikoer'] },
+          { tekst: 'Fyld op med kold rød sodavand, og løft én gang fra bunden.', brug: ['roed-sodavand'] },
+        ],
+      },
+      alkoholfri: {
+        ...skolen, metode: 'byg', glas: 'hoejt', garniture: 'Ingen',
+        ingredienser: [ml('ferskenjuice', 60), ml('roed-sodavand', 100, { top: true })],
+        trin: [
+          { tekst: `${is}, og hæld ferskenjuice over.`, brug: ['ferskenjuice'] },
+          { tekst: 'Fyld op med kold rød sodavand, og løft én gang fra bunden.', brug: ['roed-sodavand'] },
+        ],
+      },
+    },
+    udskiftninger: [{ fra: 'ferskenlikoer', til: 'hindbærlikør', tekst: 'Mere bær og mindre fersken. Samme mål.', skab: 'hindbaerlikoer' }],
+    lektion: '6.1',
   },
 ];
