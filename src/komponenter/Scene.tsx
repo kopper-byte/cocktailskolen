@@ -329,7 +329,7 @@ const flaskefarve: Record<string, Farvepar> = {
   'triple-sec': ['#e58a2a', HVID], kaffelikoer: ['#2f170c', GUL], prosecco: ['#2e5b3c', GUL], hvidvin: ['#a9bd74', HVID], limoncello: ['#f5d32e', HVID], absint: ['#8db04a', BLAEK],
   cachaca: ['#e9ecdf', GUL], solbaerlikoer: ['#4d1230', HVID],
   vaniljevodka: ['#efe6cf', '#c9a24b'], passionslikoer: ['#f2a81d', '#ffffff'], ferskenlikoer: ['#f3a26b', '#ffffff'], maraschino: ['#e4ecdf', '#c8321f'], violetlikoer: ['#6c55a3', '#ffffff'], chartreuse: ['#8fae3c', '#ffffff'], lillet: ['#ead98f', '#c8321f'], kakaolikoer: ['#4b2816', '#e8c04a'], brombaerlikoer: ['#3b1433', '#ffffff'], hindbaerlikoer: ['#7c1739', '#e8c04a'], kirsebaerlikoer: ['#7a1420', '#ffffff'], 'irsk-whiskey': ['#c07a2c', '#2e6b45'], 'skotsk-whisky': ['#b56d22', '#ffffff'], 'roeget-whisky': ['#8f5a1d', '#1c1c1c'], pisco: ['#e9ecdf', '#c8321f'], roedvin: ['#4d1020', '#ffffff'],
-  jaegermeister: ['#24452c', '#e07b2a'], 'blaa-curacao': ['#2a7fd0', '#ffffff'], pernod: ['#dfe3a0', '#1f3f7a'], sambuca: ['#e4ecdf', '#1c3f8a'], galliano: ['#f3d440', ROED],
+  jaegermeister: ['#24452c', '#e07b2a'], karamelvodka: ['#c98f3f', '#ffffff'], 'pisang-ambon': ['#3f9a45', '#ffffff'], 'blaa-curacao': ['#2a7fd0', '#ffffff'], pernod: ['#dfe3a0', '#1f3f7a'], sambuca: ['#e4ecdf', '#1c3f8a'], galliano: ['#f3d440', ROED],
   'irsk-floedelikoer': ['#4a2a1a', GUL],
   peychaud: ['#8c2a2a', HVID], angostura: ['#4a2412', GUL], benedictine: ['#5b6b2c', ROED], 'alkoholfri-bobler': ['#2e5b3c', HVID], 'alkoholfri-bitter': [ROED, GUL],
 };

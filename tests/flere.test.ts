@@ -75,7 +75,7 @@ describe.each(Object.entries(facit))('%s', (id, [maal, metode]) => {
   });
 });
 it('alle er ekstra, har unikt navn, en lektion og en tegning', () => {
-  expect(alleNye).toHaveLength(68);
+  expect(alleNye).toHaveLength(74);
   for (const o of alleNye) {
     expect(o.ekstra).toBe(true);
     expect(findLektion(o.lektion), o.id).toBeDefined();

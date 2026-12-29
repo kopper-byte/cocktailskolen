@@ -18,6 +18,7 @@ const ogsaa: Record<string, string> = {
   'peach schnapps': 'ferskenlikoer', 'maraschinolikør': 'maraschino', 'crème de violette': 'violetlikoer', 'green chartreuse': 'chartreuse', 'grøn chartreuse': 'chartreuse', 'lillet blanc': 'lillet', 'crème de cacao': 'kakaolikoer', 'crème de mûre': 'brombaerlikoer', chambord: 'hindbaerlikoer', 'cherry heering': 'kirsebaerlikoer', 'irish whiskey': 'irsk-whiskey', 'scotch': 'skotsk-whisky', 'skotsk whisky': 'skotsk-whisky', 'coca-cola': 'cola', tomatsaft: 'tomatjuice', 'worcestershire sauce': 'worcestersauce', ingefær: 'ingefaer', passionsfrugt: 'passionsfrugt', basilikumblade: 'basilikum', filterkaffe: 'kaffe',
   jägermeister: 'jaegermeister', galliano: 'galliano', 'red bull': 'energidrik',
   'blue curacao': 'blaa-curacao', 'blue curaçao': 'blaa-curacao', 'blå curacao': 'blaa-curacao', mangosaft: 'mangosirup',
+  'cuba caramel': 'karamelvodka', cocio: 'kakaomaelk', chokolademælk: 'kakaomaelk', bananlikør: 'pisang-ambon', fanta: 'appelsinsodavand',
   pastis: 'pernod', ricard: 'pernod', 'rød sodavand': 'roed-sodavand', hindbærsodavand: 'roed-sodavand', 'faxe kondi': 'citronsodavand',
   'vildbrus ribs': 'ribsbrus', 'vildbrus havtorn': 'havtornbrus', ribsbrus: 'ribsbrus', havtornbrus: 'havtornbrus',
   baileys: 'irsk-floedelikoer', flødelikør: 'irsk-floedelikoer', sprite: 'citronsodavand', '7up': 'citronsodavand', 'grand marnier': 'triple-sec', æble: 'aeble', hindbær: 'hindbaer',
