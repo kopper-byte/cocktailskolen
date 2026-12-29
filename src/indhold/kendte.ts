@@ -336,7 +336,7 @@ export const kendte: Opskrift[] = [
   },
   /* ---------- Med rom ---------- */
   {
-    id: 'cuba-libre', navn: 'Cuba Libre', ogsaa: ['Rom og cola'], ekstra: true, familie: 'Highball', svaerhed: 1,
+    id: 'cuba-libre', navn: 'Cuba Libre', ogsaa: ['Rom, cola og lime'], ekstra: true, familie: 'Highball', svaerhed: 1,
     smag: { sur: 2, soed: 4, bitter: 1, staerk: 2, frisk: 3 },
     kort: 'Rom og cola. Limen gør den til en drink.',
     hvorfor: 'Cola er meget sødt. Limesaften skærer igennem, så du kan smage rommen.',

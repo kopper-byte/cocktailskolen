@@ -304,7 +304,7 @@ export function Mette({ fra }: { fra: string | null }) {
       {fra === 'opskrifter' ? <Tilbage til="#/opskrifter" navn="Opskrifter" /> : <Tilbage til="#/barskab" navn="Mit barskab" />}
       <MetteScene id="hugo-spritz" version={standard(findOpskrift('hugo-spritz')!)} />
       <h1>Til Mette</h1>
-      <p class="intro">Mildt, med bobler eller fløde.</p>
+      <p class="intro">Mildt og sødt, med bobler, sodavand eller fløde.</p>
       {kan.length > 0 ? (
         <div class="kort overblik">
           <strong>Lav en {kan[0]!.o.navn}</strong>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { flere } from '../src/indhold/flere';
 import { kendte } from '../src/indhold/kendte';
+import { roede } from '../src/indhold/roede';
 import { tavlen } from '../src/indhold/tavlen';
 import { nye } from '../src/indhold/nye';
 import { mettesDrinks } from '../src/indhold/mette';
@@ -60,7 +61,7 @@ const facit: Record<string, [string, string]> = {
   alexander: ['30 cognac | 30 kakaolikoer | 30 floede', 'ryst'],
   'pisco-sour': ['60 pisco | 30 citron | 20 sirup | 1 stk aeg', 'ryst'],
 };
-const alleNye = [...flere, ...nye, ...kendte, ...tavlen];
+const alleNye = [...flere, ...nye, ...kendte, ...tavlen, ...roede];
 it('kun de kontrollerede står som bekræftet', () => {
   expect(alleNye.filter((o) => o.versioner.iba).map((o) => o.id).sort()).toEqual(Object.keys(facit).sort());
   for (const o of alleNye) for (const [v, d] of Object.entries(o.versioner)) expect(d.verificeret, `${o.id}/${v}`).toBe(v === 'iba');
@@ -74,7 +75,7 @@ describe.each(Object.entries(facit))('%s', (id, [maal, metode]) => {
   });
 });
 it('alle er ekstra, har unikt navn, en lektion og en tegning', () => {
-  expect(alleNye).toHaveLength(57);
+  expect(alleNye).toHaveLength(61);
   for (const o of alleNye) {
     expect(o.ekstra).toBe(true);
     expect(findLektion(o.lektion), o.id).toBeDefined();
@@ -86,7 +87,7 @@ it('alle er ekstra, har unikt navn, en lektion og en tegning', () => {
   expect(new Set(opskrifter.map((o) => o.navn)).size).toBe(opskrifter.length);
 });
 it('Mettes nye forslag er uden citrussaft i alle udgaver', () => {
-  for (const id of ['rom-hyld', 'bellini', 'gin-hyld', 'fersken-mynte', 'pina-colada', 'hindbaer-spritz', 'alexander', 'irish-coffee']) {
+  for (const id of ['rom-hyld', 'bellini', 'gin-hyld', 'fersken-mynte', 'pina-colada', 'hindbaer-spritz', 'alexander', 'irish-coffee', 'white-russian', ...roede.map((o) => o.id)]) {
     expect(mettesDrinks.some((m) => m.id === id)).toBe(true);
     for (const v of Object.values(findOpskrift(id)!.versioner)) expect(udenCitrussaft(v), id).toBe(true);
   }
@@ -100,8 +101,8 @@ it('gæsterne bærer højst tre flasker, og kun når der er noget at bære', () 
   expect(flaskerI(findOpskrift('agurk-lime')!.versioner.alkoholfri!)).toHaveLength(0);
   for (const o of opskrifter) for (const v of Object.values(o.versioner)) expect(flaskerI(v).length).toBeLessThanOrEqual(3);
 });
-it('Mette kan lide Alexander og Irish Coffee, så de er ikke gæt', () => {
-  for (const id of ['alexander', 'irish-coffee']) expect(mettesDrinks.find((m) => m.id === id)).not.toHaveProperty('gaet');
+it('Mette kan lide dem her, så de er ikke gæt', () => {
+  for (const id of ['alexander', 'irish-coffee', 'kongen-af-danmark', 'astronaut', 'rom-cola']) expect(mettesDrinks.find((m) => m.id === id)).not.toHaveProperty('gaet');
 });
 it('hele tavlen er med, og de nye siger, at målene er skolens', () => {
   for (const id of ['wild-wild-west', 'havtorn', 'espresso-martini', 'white-russian', 'gin-tonic', 'irish-coffee', 'dark-n-stormy']) expect(findOpskrift(id), id).toBeDefined();

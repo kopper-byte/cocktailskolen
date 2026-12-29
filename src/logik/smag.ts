@@ -17,10 +17,10 @@ export const styrkeNavn: Record<Styrke, string> = { fri: 'Uden alkohol', let: 'L
 
 /** Smagsnoterne læses ud af ingredienserne, så de altid passer til opskriften. */
 const noter: Record<Note, string[]> = {
-  frugt: ['ribsbrus', 'havtornbrus', 'jordbaeris', 'havtornis', 'fersken', 'tranebaerjuice', 'ananasjuice', 'appelsinjuice', 'grapejuice', 'grapesodavand', 'hindbaersirup', 'grenadine', 'solbaerlikoer', 'limoncello', 'druesaft', 'kirsebaersaft', 'passionsfrugt', 'passionslikoer', 'ferskenlikoer', 'hindbaerlikoer', 'brombaerlikoer', 'kirsebaerlikoer', 'brombaer', 'ferskenjuice', 'aeble'],
+  frugt: ['roed-sodavand', 'ribsbrus', 'havtornbrus', 'jordbaeris', 'havtornis', 'fersken', 'tranebaerjuice', 'ananasjuice', 'appelsinjuice', 'grapejuice', 'grapesodavand', 'hindbaersirup', 'grenadine', 'solbaerlikoer', 'limoncello', 'druesaft', 'kirsebaersaft', 'passionsfrugt', 'passionslikoer', 'ferskenlikoer', 'hindbaerlikoer', 'brombaerlikoer', 'kirsebaerlikoer', 'brombaer', 'ferskenjuice', 'aeble'],
   urter: ['mynte', 'basilikum', 'chartreuse', 'violetlikoer', 'hyldeblomst', 'agurk', 'benedictine', 'enebaer', 'enebaer-te', 'toer-vermouth'],
-  bobler: ['prosecco', 'danskvand', 'tonic', 'ingefaeroel', 'grapesodavand', 'alkoholfri-bobler', 'cola', 'citronsodavand', 'energidrik', 'ribsbrus', 'havtornbrus'],
-  krydret: ['tabasco', 'sambuca', 'jaegermeister', 'ingefaer', 'worcestersauce', 'ingefaeroel', 'angostura', 'peychaud', 'absint', 'benedictine', 'rye', 'stjerneanis'],
+  bobler: ['prosecco', 'danskvand', 'tonic', 'ingefaeroel', 'grapesodavand', 'alkoholfri-bobler', 'cola', 'citronsodavand', 'energidrik', 'ribsbrus', 'havtornbrus', 'roed-sodavand'],
+  krydret: ['pernod', 'tabasco', 'sambuca', 'jaegermeister', 'ingefaer', 'worcestersauce', 'ingefaeroel', 'angostura', 'peychaud', 'absint', 'benedictine', 'rye', 'stjerneanis'],
   kaffe: ['espresso', 'kaffe', 'kaffelikoer'],
   cremet: ['irsk-floedelikoer', 'kokoscreme', 'floede'],
 };

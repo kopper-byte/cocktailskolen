@@ -1,6 +1,7 @@
 import { flere } from './flere';
 import { flokke } from './flokke';
 import { kendte } from './kendte';
+import { roede } from './roede';
 import { tavlen } from './tavlen';
 import { nye } from './nye';
 import { ml, i, iba, skolen, SIRUP_NOTE, AEG_NOTE, BITTERS_NOTE, koelGlas, ryst, roer, siOp, lavTe, ENEBAER_NOTE, NUL_NOTE } from './skriv';
@@ -1029,7 +1030,7 @@ const grund: Opskrift[] = [
   },
 ];
 
-export const opskrifter: Opskrift[] = [...grund, ...flere, ...nye, ...kendte, ...tavlen, ...flokke];
+export const opskrifter: Opskrift[] = [...grund, ...flere, ...nye, ...kendte, ...tavlen, ...roede, ...flokke];
 
 /** Den udgave, der vises først, og som barskab og indkøb regner med. */
 export const standardVersion = (o: Opskrift): VersionId => (o.versioner.iba ? 'iba' : o.versioner.skole ? 'skole' : 'alkoholfri');

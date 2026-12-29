@@ -60,6 +60,7 @@ export const skab: Skabsvare[] = [
   t('roedvin', 'Rødvin', 'flaske', 'En frugtig. Til New York Sour.', 'Der er ikke nogen god erstatning.', 'Med prop i, på køl. Drik resten inden for et par dage.', 6),
   t('irsk-floedelikoer', 'Irsk flødelikør', 'flaske', 'Baileys og lignende. Til B-52 og Baby Guinness.', 'Der er ikke nogen god erstatning.', 'Følg etiketten, når den er åbnet. Der er fløde i.', 6),
   t('jaegermeister', 'Jägermeister', 'flaske', 'Tysk urtelikør. Til Jägerbomb, eller iskold for sig selv.', 'Der er ikke nogen god erstatning.', 'I fryseren.', 6),
+  t('pernod', 'Pernod', 'flaske', 'Fransk anisspiritus. Til Kongen af Danmark.', 'En anden pastis, fx Ricard.', STUE, 6),
   t('sambuca', 'Sambuca', 'flaske', 'Sød anislikør. Til Slippery Nipple og Flatliner.', 'Der er ikke nogen god erstatning.', STUE, 6),
   t('galliano', 'Galliano Vanilla', 'flaske', 'Gul vaniljelikør. Til Hot Shot.', 'Der er ikke nogen god erstatning.', STUE, 6),
 
@@ -98,7 +99,8 @@ export const skab: Skabsvare[] = [
   t('tabasco', 'Tabasco', 'basis', 'Styrke i dråber til Bloody Mary og Flatliner.', 'En anden stærk sauce.', 'I skabet.'),
   t('vaniljesukker', 'Vaniljesukker', 'basis', 'Til Porn Star Martini.', 'Sukker og korn fra en vaniljestang.', 'Tørt og tæt lukket.'),
   t('ferskenjuice', 'Ferskenjuice', 'basis', 'Eller fersken-nektar. Til hvid sangria.', 'Ferskenpuré, tyndet med vand.', 'På køl, når den er åbnet.'),
-  t('citronsodavand', 'Citronsodavand', 'basis', 'Sprite, 7 Up og lignende. Til Green Tea Shot.', 'Danskvand og lidt sirup.', 'På køl, og åbn den først, når du skal bruge den.'),
+  t('citronsodavand', 'Citronsodavand', 'basis', 'Sprite, 7 Up og lignende. Til Astronaut og Green Tea Shot.', 'Danskvand og lidt sirup.', 'På køl, og åbn den først, når du skal bruge den.'),
+  t('roed-sodavand', 'Rød sodavand', 'basis', 'Hindbærsodavand. Til Kongen af Danmark og Rom & Hindbær.', 'Hindbærsirup og danskvand.', 'På køl, og åbn den først, når du skal bruge den.'),
   t('ribsbrus', 'Ribssodavand', 'basis', 'Til Wild Wild West. Fx Vildbrus Ribs.', 'Ribssaft og danskvand.', 'På køl.'),
   t('havtornbrus', 'Havtornsodavand', 'basis', 'Til Havtorn. Fx Vildbrus Havtorn.', 'Havtornsaft og danskvand.', 'På køl.'),
   t('jordbaeris', 'Jordbæris', 'basis', 'En frugtis til Wild Wild West.', 'En kugle jordbærsorbet eller frosne jordbær.', 'I fryseren.'),
