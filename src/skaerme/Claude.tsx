@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { SMAGE } from '../data/db';
-import { gem, har, nu, nytId, tilstand, useTilstand } from '../data/tilstand';
+import { find, gem, har, nu, nytId, tilstand, useTilstand } from '../data/tilstand';
 import { tilVersion, type OpskriftUdkast } from '../indhold/egne';
 import { findOpskrift, opskrifter, standard } from '../indhold/opskrifter';
 import { findSkabsvare, tilSkab } from '../indhold/skab';
@@ -29,7 +29,7 @@ const oensker: [OenskeId, string][] = [
 /** Opskriften som én linje tekst til beskeden. */
 function somTekst(id: string): string | undefined {
   const o = findOpskrift(id);
-  const e = tilstand().opskrifter[id];
+  const e = find(tilstand().opskrifter, id);
   const v = o ? (o.versioner.skole ?? standard(o)) : e && tilVersion(e);
   if (!v) return undefined;
   return `${(o ?? e)!.navn}: ${v.ingredienser.map((i) => { const m = visMaal(i, 1, v.metode); return `${m.maal} ${m.navn}${i.valgfri ? ' (valgfri)' : ''}`; }).join(', ')}. ${metodeNavn[v.metode]}.`;
@@ -38,7 +38,8 @@ function somTekst(id: string): string | undefined {
 export function Spoerg({ rute }: { rute: Rute }) {
   const t = useTilstand();
   const online = useOnline();
-  const fra = rute.valg.get('o') ?? '';
+  const oensket = rute.valg.get('o') ?? '';
+  const fra = findOpskrift(oensket) || find(t.opskrifter, oensket) ? oensket : '';
   const start = rute.valg.get('oenske') as OenskeId | null;
   const [id, saetId] = useState<OenskeId>(start && oensker.some(([o]) => o === start) ? start : fra ? 'variant' : 'skab');
   const [drink, saetDrink] = useState(fra || 'daiquiri');
@@ -50,7 +51,7 @@ export function Spoerg({ rute }: { rute: Rute }) {
   const [sendt, saetSendt] = useState<'kopieret' | 'ikke-kopieret' | null>(null);
 
   const brugerDrink = id === 'variant' || id === 'ret';
-  const navn = findOpskrift(drink)?.navn ?? t.opskrifter[drink]?.navn;
+  const navn = findOpskrift(drink)?.navn ?? find(t.opskrifter, drink)?.navn;
   const grund: Record<OenskeId, string> = {
     skab: 'Foreslå noget, jeg kan lave med det, jeg har. Sig tydeligt, hvis der mangler noget.',
     variant: `Lav en variant af ${navn}. Byt helst kun én ting, og forklar hvorfor.`,
@@ -362,7 +363,7 @@ function Forhaandsvisning({ f, faerdig }: { f: Fundet; faerdig: (besked: string)
   const gemSom = async (navn: string, id = nytId()) => {
     if (gemmer.current) return;
     gemmer.current = true;
-    const gammel = t.opskrifter[id];
+    const gammel = find(t.opskrifter, id);
     const ok = await gem({
       opskrifter: { [id]: { ...u, navn, id, oprindelse: 'claude', verificeret: false, afproevet: false, oprettet: gammel?.oprettet ?? nu(), rettet: nu() } },
     });
@@ -383,6 +384,12 @@ function Forhaandsvisning({ f, faerdig }: { f: Fundet; faerdig: (besked: string)
       <p class="maerke">Fra Claude - ikke bekræftet</p>
       <KildeLinje kilde={u.kilde} type={u.type} />
       <MaalListe ingredienser={v.ingredienser} antal={1} metode={v.metode} />
+      <ol class="forhaandstrin">
+        {u.trin.map((x, i) => (
+          <li key={i}>{x}</li>
+        ))}
+      </ol>
+      {u.garniture && <p>Garniture: {u.garniture}.</p>}
       <p>
         {metodeNavn[v.metode]}. {glasNavn[v.glas]}.{u.garniture && ` Pynt: ${u.garniture}.`}
       </p>

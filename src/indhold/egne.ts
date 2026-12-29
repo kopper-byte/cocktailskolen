@@ -1,6 +1,6 @@
 import type { Enhed, Glas, Metode, Version } from './typer';
 
-export const ENHEDER = ['ml', 'stænk', 'barske', 'tsk', 'stk', 'blade', 'top op'] as const satisfies readonly Enhed[];
+export const ENHEDER = ['ml', 'stænk', 'barske', 'tsk', 'stk', 'blade', 'kviste', 'top op'] as const satisfies readonly Enhed[];
 
 export interface EgenIngrediens {
   navn: string;
@@ -35,8 +35,14 @@ export interface EgenOpskrift {
 
 export type OpskriftUdkast = Omit<EgenOpskrift, 'id' | 'oprindelse' | 'verificeret' | 'afproevet' | 'oprettet' | 'rettet'>;
 
-const BOBLER = new Set(['danskvand', 'tonic', 'prosecco', 'alkoholfri-bobler', 'ingefaeroel', 'grapesodavand']);
+const BOBLER = new Set(['danskvand', 'tonic', 'prosecco', 'alkoholfri-bobler', 'ingefaeroel', 'grapesodavand', 'cola', 'citronsodavand', 'appelsinsodavand', 'roed-sodavand', 'ribsbrus', 'havtornbrus', 'energidrik']);
 const ML: Partial<Record<Enhed, number>> = { stænk: 1, barske: 5, tsk: 5 };
+
+/** Læser "12 sekunder" og "2 min 30 sek" i et trin. */
+export function sekunderI(tekst: string): number {
+  const m = /(?:^|[^\d,.])(?:(\d{1,2}) ?min[a-zæøå]*\.? (?:og )?)?(\d{1,3}(?:[,.]\d+)?) ?sek/i.exec(tekst);
+  return m ? Math.round(Number(m[1] ?? 0) * 60 + Number(m[2]!.replace(',', '.'))) : 0;
+}
 
 /** Gør en egen opskrift til samme form som skolens, så visning, skalering og beregner er fælles. */
 export function tilVersion(e: OpskriftUdkast): Version {
@@ -47,7 +53,7 @@ export function tilVersion(e: OpskriftUdkast): Version {
     kilde: e.kilde,
     verificeret: false,
     trin: e.trin.map((tekst) => {
-      const sek = Number(/(?:^|\D)(\d{1,3}) sek/i.exec(tekst)?.[1] ?? 0);
+      const sek = sekunderI(tekst);
       return sek >= 3 ? { tekst, timer: { sek, navn: 'Start' } } : { tekst };
     }),
     ingredienser: e.ingredienser.map((i, nr) => ({

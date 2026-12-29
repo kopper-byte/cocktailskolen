@@ -31,6 +31,8 @@ export interface Ingrediens {
   skoenMl?: number;
   /** Alkoholprocent for varer, der ikke står i varer.ts. */
   procent?: number;
+  /** Ud over varens egne, fx selleri i sellerisalt. */
+  allergener?: string[];
 }
 
 export type Metode = 'ryst' | 'roer' | 'byg';

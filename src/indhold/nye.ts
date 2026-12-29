@@ -207,7 +207,7 @@ export const nye: Opskrift[] = [
       iba: {
         ...iba('tommys-margarita'), metode: 'ryst', glas: 'lavt', garniture: 'Limeskive',
         ingredienser: [ml('tequila', 60), ml('lime', 30), ml('agavesirup', 30)],
-        noter: ['30 ml agavesirup er IBA’s mål. Den bliver sød. Begynd med 15 ml, hvis du er i tvivl.'],
+        noter: ['30 ml agavesirup er IBA\'s mål. Den bliver sød. Begynd med 15 ml, hvis du er i tvivl.'],
         trin: [
           maalOp(['tequila', 'lime', 'agavesirup']), ryst(),
           { tekst: 'Fyld glasset med frisk is, og si drinken over.' },
@@ -232,7 +232,7 @@ export const nye: Opskrift[] = [
     smag: { sur: 1, soed: 4, bitter: 0, staerk: 2, frisk: 4 },
     kort: 'Tequila og appelsin med rød bund.',
     hvorfor: 'Grenadine er tungere end juice og synker til bunds. Derfor får du to farver, helt uden kunstner. Du skal bare lade være med at røre.',
-    smagEfter: 'Den bliver sødere, jo længere du kommer ned. Er det for meget, så brug det halve grenadine.',
+    smagEfter: 'Den bliver sødere, jo længere du kommer ned. Er det for meget, så brug den halve grenadine.',
     versioner: {
       iba: {
         ...iba('tequila-sunrise'), metode: 'byg', glas: 'hoejt', garniture: 'Appelsinskive',
@@ -307,7 +307,7 @@ export const nye: Opskrift[] = [
       alkoholfri: {
         ...skolen, metode: 'byg', glas: 'lavt', garniture: 'Ingen',
         ingredienser: [i('lime', 1, 'stk', { navn: 'lime i små både', navnFlertal: 'lime i små både', skoenMl: 25 }), i('sukker', 3, 'tsk'), ml('ingefaeroel', 90, { top: true })],
-        noter: ['Ingefæren giver det bid, som spiritussen ellers står for.'],
+        noter: ['Ingefæren giver det bid, som spiritussen ellers står for.', 'Kig på etiketten, for enkelte ginger beers har alkohol i.'],
         trin: [
           { tekst: 'Vask limen, og skær den i små både. Læg dem i glasset med sukkeret, og tryk let.', brug: ['lime', 'sukker'] },
           { tekst: 'Fyld glasset med knust is.' },
@@ -379,7 +379,6 @@ export const nye: Opskrift[] = [
       },
     },
     udskiftninger: [{ fra: 'vodka', til: 'lys rom', tekst: 'Rundere og sødere. Samme mål.', skab: 'lys-rom' }],
-    varianter: [{ navn: 'Med mælk', tekst: 'Brug sødmælk i stedet for fløde. Samme mål. Den bliver lettere, og mælken blander sig med det samme.' }],
     lektion: '1.3',
   },
   {
@@ -410,6 +409,7 @@ export const nye: Opskrift[] = [
       },
     },
     udskiftninger: [{ fra: 'vodka', til: 'lys rom', tekst: 'Rundere og sødere. Samme mål.', skab: 'lys-rom' }],
+    varianter: [{ navn: 'Med mælk', tekst: 'Brug sødmælk i stedet for fløde. Samme mål. Den bliver lettere, og mælken blander sig med det samme.' }],
     lektion: '1.3',
   },
   {

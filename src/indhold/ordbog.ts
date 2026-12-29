@@ -22,7 +22,7 @@ export const ordbog: Record<string, { navn: string; tekst: string }> = {
   'batch': { navn: 'Batch', tekst: 'Mange drinks blandet på én gang, ofte på flaske. Husk vand, bitters efter smag og en etiket.' },
   'citrusolie': { navn: 'Citrusolie', tekst: 'Duften i den farvede del af skallen. Klem skallen over glasset, så lægger den sig på overfladen.' },
   'dobbeltsigtning': { navn: 'Dobbeltsigtning', tekst: 'At si gennem både si og finmasket sigte. Fjerner isstumper og frugtkød.' },
-  'familie': { navn: 'Drink-familie', tekst: 'En gruppe drinks med samme skelet. Appen bruger fem: Sour, Old Fashioned, Martini, Highball og Spritz.' },
+  'familie': { navn: 'Drink-familie', tekst: 'En gruppe drinks med samme skelet. Appen bruger fem: Sour, Old Fashioned, Martini, Highball og Spritz. Shots og kander har deres egne sider.' },
   'genstand': { navn: 'Genstand', tekst: 'En dansk genstand er 12 g ren alkohol. Appen regner den ud fra mængde og procent.' },
   'kulsyre': { navn: 'Kulsyre', tekst: 'Gas opløst i væske. Holder bedst, når det er koldt og får lov at være i fred.' },
   'likoer': { navn: 'Likør', tekst: 'Sødet spiritus med smag. Tæller både som sødt og som stærkt.' },

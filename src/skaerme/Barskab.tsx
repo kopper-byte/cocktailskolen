@@ -206,8 +206,8 @@ function Mangler({ vis }: { vis: (v: Skabsvare) => void }) {
   const aabner = liste.filter((x) => x.nye.length);
   const resten = liste.filter((x) => !x.nye.length);
   const naesten = skab.filter((v) => t.skab[v.id]?.status === 'naesten');
-  const Linje = ({ v, under }: { v: Skabsvare; under: string }) => (
-    <li>
+  const linje = (v: Skabsvare, under: string) => (
+    <li key={v.id}>
       <button class="varenavn" onClick={() => vis(v)}>
         {v.navn}
         <span class="lille daempet">{under}</span>
@@ -217,7 +217,11 @@ function Mangler({ vis }: { vis: (v: Skabsvare) => void }) {
           <Ikon navn="flueben" str={18} /> På listen
         </span>
       ) : (
-        <button class="status" aria-label={`Læg på liste: ${v.navn}`} onClick={() => gem({ indkoeb: paaListen(v) })}>
+        <button class="status" aria-label={`Læg på liste: ${v.navn}`} onClick={(e) => {
+            // Knappen bliver til "På listen". Fokus går til varen på samme linje.
+            e.currentTarget.closest('li')?.querySelector('button')?.focus();
+            void gem({ indkoeb: paaListen(v) });
+          }}>
           Læg på liste
         </button>
       )}
@@ -231,7 +235,7 @@ function Mangler({ vis }: { vis: (v: Skabsvare) => void }) {
           <h2>Giver nye drinks</h2>
           <ul>
             {aabner.map(({ vare, nye }) => (
-              <Linje key={vare.id} v={vare} under={`Åbner for ${opremsning(nye.map((o) => o.navn))}`} />
+              linje(vare, `Åbner for ${opremsning(nye.map((o) => o.navn))}`)
             ))}
           </ul>
         </section>
@@ -241,7 +245,7 @@ function Mangler({ vis }: { vis: (v: Skabsvare) => void }) {
           <h2>Næsten tom</h2>
           <ul>
             {naesten.map((v) => (
-              <Linje key={v.id} v={v} under="Du har stadig lidt" />
+              linje(v, 'Du har stadig lidt')
             ))}
           </ul>
         </section>
@@ -258,11 +262,7 @@ function Mangler({ vis }: { vis: (v: Skabsvare) => void }) {
                 {g.map(({ vare }) => {
                   const n = opskrifter.filter((o) => kraever(o).includes(vare.id)).length;
                   return (
-                    <Linje
-                      key={vare.id}
-                      v={vare}
-                      under={vare.id === 'rye' ? 'Giver Manhattan i original udgave' : n ? `Bruges i ${n} ${n === 1 ? 'drink' : 'drinks'}, men åbner ingen alene lige nu` : vare.brug}
-                    />
+                    linje(vare, vare.id === 'rye' ? 'Giver Manhattan i original udgave' : n ? `Bruges i ${n} ${n === 1 ? 'drink' : 'drinks'}, men åbner ingen alene lige nu` : vare.brug)
                   );
                 })}
               </ul>

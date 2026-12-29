@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { useTilstand } from '../data/tilstand';
+import { find, useTilstand } from '../data/tilstand';
 import { tilVersion } from '../indhold/egne';
 import { findOpskrift, standard } from '../indhold/opskrifter';
 import { problemer, rettelser, slags, type Problem, type Slags } from '../indhold/ret';
@@ -71,8 +71,9 @@ export function Beregner({ rute }: { rute: Rute }) {
   const [start] = useState(() => {
     const id = rute.valg.get('o') ?? '';
     const o = findOpskrift(id);
-    const v = o?.versioner[(rute.valg.get('v') ?? '') as 'iba'] ?? (o && standard(o)) ?? (t.opskrifter[id] && tilVersion(t.opskrifter[id]));
-    return { navn: v ? (o?.navn ?? t.opskrifter[id]?.navn) : undefined, v: v ?? findOpskrift('daiquiri')!.versioner.skole! };
+    const egen = find(t.opskrifter, id);
+    const v = (o && find(o.versioner as Record<string, Version>, rute.valg.get('v') ?? '')) ?? (o && standard(o)) ?? (egen && tilVersion(egen));
+    return { navn: v ? (o?.navn ?? egen?.navn) : undefined, v: v ?? findOpskrift('daiquiri')!.versioner.skole! };
   });
   const [raekker, saet] = useState(() => fraVersion(start.v));
   const [metode, saetMetode] = useState<Metode>(start.v.metode);

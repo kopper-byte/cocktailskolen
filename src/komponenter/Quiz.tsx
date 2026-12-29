@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Spoergsmaal } from '../indhold/typer';
 import { Ikon } from './tegninger';
 
@@ -8,11 +8,21 @@ export function Quiz({ spoergsmaal, faerdig }: { spoergsmaal: Spoergsmaal[]; fae
   const [valgt, saetValgt] = useState<number | null>(null);
   const [forkerte, saetForkerte] = useState<number[]>([]);
   const s = spoergsmaal[nr];
+  // Knappen, der blev trykket på, forsvinder. Fokus følger med til det nye.
+  const nyt = useRef<HTMLElement>(null);
+  const roert = useRef(false);
+  useEffect(() => {
+    if (roert.current) nyt.current?.focus({ preventScroll: true });
+    roert.current = true;
+  }, [nr, valgt]);
+  const maal = (el: HTMLElement | null) => {
+    if (el) nyt.current = el;
+  };
 
   if (!s) {
     const rigtige = spoergsmaal.length - forkerte.length;
     return (
-      <div class="kort" role="status">
+      <div class="kort" role="status" tabIndex={-1} ref={maal}>
         <strong>
           {rigtige} af {spoergsmaal.length} rigtige.
         </strong>{' '}
@@ -41,7 +51,7 @@ export function Quiz({ spoergsmaal, faerdig }: { spoergsmaal: Spoergsmaal[]; fae
       <p class="lille daempet">
         Spørgsmål {nr + 1} af {spoergsmaal.length}
       </p>
-      <h3>{s.tekst}</h3>
+      <h3 tabIndex={-1} ref={valgt === null ? maal : undefined}>{s.tekst}</h3>
       {s.svar.map((v, i) =>
         valgt === null ? (
           <button key={i} class="svar" onClick={() => svar(i)}>
@@ -60,7 +70,7 @@ export function Quiz({ spoergsmaal, faerdig }: { spoergsmaal: Spoergsmaal[]; fae
       )}
       {valgt !== null && (
         <>
-          <p role="status">{s.svar[valgt]!.rigtigt ? 'Rigtigt.' : 'Ikke helt. Læs forklaringen, så har du den næste gang.'}</p>
+          <p role="status" tabIndex={-1} ref={maal}>{s.svar[valgt]!.rigtigt ? 'Rigtigt.' : 'Ikke helt. Læs forklaringen, så har du den næste gang.'}</p>
           <button
             class="knap stor"
             onClick={() => {

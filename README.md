@@ -2,7 +2,7 @@
 
 Dansk webapp (PWA), der lærer dig at lave cocktails. Virker offline. Ingen login, ingen server, ingen sporing.
 
-Version 2.12.0. 8 moduler med 24 lektioner, 115 opskrifter (13 kernedrinks, 78 ekstra drinks, 16 shots og 8 kander), en smagsvælger, en farvetegning af hver, barskab, Spørg Claude, egne opskrifter, ret min drink, beregner, indkøbsliste ud fra valgte drinks og logbog.
+Version 2.13.0. 8 moduler med 24 lektioner, 115 opskrifter (13 kernedrinks, 78 ekstra drinks, 16 shots og 8 kander), en smagsvælger, en farvetegning af hver, barskab, Spørg Claude, egne opskrifter, ret min drink, beregner, indkøbsliste ud fra valgte drinks og logbog.
 
 ## Appen på nettet
 
@@ -35,7 +35,7 @@ Der er ingen knapper til sikkerhedskopi. Rydder du browserens data for siden, el
 
 1. Hæv `version` i `package.json`.
 2. Kør `npm test`, `npm run build` og de tre tjek-scripts.
-3. Læg zip-filen på Cloudflare som ovenfor.
+3. Push til `main`. GitHub tester og lægger appen op.
 
 ## Prøv på en rigtig telefon
 
@@ -52,7 +52,7 @@ Det kan de automatiske prøver ikke afgøre:
 
 - De 12 IBA-opskrifter: målene er sammenlignet med iba-world.com den 23. december 2026.
 - Skolens versioner, rettelser, tider og fortynding er forslag og tommelfingerregler, ikke officielle tal.
-- De 20 ekstra drinks tæller ikke med i barskabets 13. De ti nye med IBA-mærke er kontrolleret mod iba-world.com den 24. december 2026. Resten er skolens forslag og ikke bekræftet (`verificeret: false`).
+- De ekstra drinks tæller ikke med i barskabets 13. Dem med IBA-mærke er kontrolleret mod iba-world.com i december 2026. Resten er skolens forslag og ikke bekræftet (`verificeret: false`).
 - Piña Colada har IBA's mål, men rystes i stedet for at blendes. Derfor står den ikke som bekræftet.
 - Scenerne med gæster og gravhund ligger i `src/komponenter/Scene.tsx`. Stilen er inspireret af nordiske plakater fra 1950'erne, men motiverne er appens egne.
 - Skrifttyperne Marcellus og Alegreya Sans ligger i `src/skrifter` og følger med appen under SIL Open Font License (`public/skrifter-licens.txt`).

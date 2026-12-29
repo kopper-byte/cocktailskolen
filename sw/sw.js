@@ -6,7 +6,21 @@ const ROD = self.registration.scope;
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(FILER.map((f) => new Request(f, { cache: 'reload' })))),
+    (async () => {
+      const c = await caches.open(CACHE);
+      try {
+        await c.addAll(FILER.map((f) => new Request(f, { cache: 'reload' })));
+        // Siden og koden skal være fra samme udgave. Ellers prøves igen næste gang, og den gamle bliver ved med at virke.
+        const side = await (await c.match(ROD)).text();
+        for (const f of FILER.filter((x) => x.endsWith('.js'))) {
+          const type = (await c.match(new URL(f, ROD))).headers.get('content-type') ?? '';
+          if (!/javascript/.test(type) || !side.includes(f.slice(2))) throw new Error('Filerne passer ikke sammen: ' + f);
+        }
+      } catch (fejl) {
+        await caches.delete(CACHE);
+        throw fejl;
+      }
+    })(),
   );
 });
 
@@ -33,7 +47,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       (async () => {
         const f = await e.request.formData();
-        const tekst = ['title', 'text', 'url'].map((n) => f.get(n)).filter((v) => typeof v === 'string' && v).join('\n');
+        const tekst = ['title', 'text', 'url'].map((n) => f.get(n)).filter((v) => typeof v === 'string' && v).join('\n').slice(0, 200001);
         await (await caches.open('delt-tekst')).put(new URL('delt', ROD), new Response(tekst));
         return Response.redirect(new URL('#/claude/hent?delt=1', ROD), 303);
       })(),

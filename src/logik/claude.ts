@@ -27,6 +27,8 @@ export interface Oenske {
 }
 
 /** Fjerner halve emojier. En adresse kan ikke bygges med dem i. */
+/** Et navn fra husstanden skal ikke ud af appen, heller ikke når det står i en note eller en drinks navn. */
+const udenNavn = (s: string) => s.replace(/(?<!\p{L})mette(s?)(?!\p{L})/giu, (_, s) => (s ? 'gæstens' : 'gæsten'));
 const hel = (s: string) => s.replace(/\p{Cs}/gu, '');
 const kort = (s: string, n: number) => (s.length > n ? hel(s.slice(0, n - 1)).trimEnd() + '…' : s);
 
@@ -43,6 +45,8 @@ export function bygBesked(o: Oenske): string {
       noter.length && `Fra min logbog:\n${noter.map((n) => `- ${kort(n, 200)}`).join('\n')}`,
       FORMAT,
     ]
+      .filter((x) => typeof x === 'string')
+      .map(udenNavn)
       .filter(Boolean)
       .join('\n\n');
 
@@ -56,7 +60,7 @@ export function bygBesked(o: Oenske): string {
 
 export const claudeAdresse = (besked: string) => `https://claude.ai/new?q=${encodeURIComponent(hel(besked))}`;
 
-export const svarIgen = (fejl: string) => `${KENDEORD}. Svar igen i det aftalte format. Appen kunne ikke læse svaret: ${fejl}\n\n${FORMAT}`;
+export const svarIgen = (fejl: string) => `${KENDEORD}. Svar igen i det aftalte format. Appen kunne ikke læse svaret: ${udenNavn(fejl)}\n\n${FORMAT}`;
 
 /* ---------- Tilbage: læs svaret. Alt herfra er utroværdige data. ---------- */
 
@@ -69,7 +73,7 @@ export type Laest = { ok: true; opskrifter: Fundet[] } | { ok: false; fejl: stri
 const METODER: Record<string, Metode> = { ryst: 'ryst', rør: 'roer', roer: 'roer', byg: 'byg' };
 const GLAS: Record<string, Glas> = {
   shot: 'shot', shotglas: 'shot', lavt: 'lavt', 'lavt glas': 'lavt', højt: 'hoejt', hoejt: 'hoejt', 'højt glas': 'hoejt', highball: 'hoejt',
-  coupe: 'coupe', cocktailglas: 'coupe', martini: 'martini', martiniglas: 'martini', vin: 'vin', vinglas: 'vin', cobbler: 'cobbler', champagneglas: 'floejte', fløjte: 'floejte', champagnefløjte: 'floejte', cobblerglas: 'cobbler',
+  coupe: 'coupe', cocktailglas: 'coupe', martini: 'martini', martiniglas: 'martini', vin: 'vin', vinglas: 'vin', cobbler: 'cobbler', champagneglas: 'floejte', floejte: 'floejte', fløjte: 'floejte', champagnefløjte: 'floejte', cobblerglas: 'cobbler',
 };
 const MAX_TEKST = 200_000;
 
@@ -128,7 +132,7 @@ function ingrediens(v: unknown, nr: number): EgenIngrediens {
   }
   if (v.valgfri !== undefined && typeof v.valgfri !== 'boolean') throw new Fejl(`"${navn}": valgfri skal være true eller false`);
   const procent = typeof v.procent === 'number' && v.procent >= 0 && v.procent <= 96 ? v.procent : undefined;
-  return { navn, maengde, enhed, valgfri: v.valgfri === true, vare: genkend(navn), ...(procent !== undefined && { procent }) };
+  return { navn, maengde, enhed, valgfri: v.valgfri === true, vare: typeof v.vare === 'string' && Object.hasOwn(varer, v.vare) ? v.vare : genkend(navn), ...(procent !== undefined && { procent }) };
 }
 
 /** Kontrollerer én opskrift. Kaster Fejl med en tekst, der kan vises. */
@@ -163,7 +167,7 @@ export function validerOpskrift(v: unknown): Fundet {
   // Allergener fra varer, appen kender, kommer med, også når svaret glemmer dem.
   for (const i of ingredienser)
     for (const a of (i.vare && varer[i.vare]?.allergener) || [])
-      if (!udkast.allergener.some((b) => b.toLocaleLowerCase('da').includes(a))) udkast.allergener.push(a);
+      if (!udkast.allergener.some((b) => rens(b) === a)) udkast.allergener.push(a);
   return { udkast, advarsler: [...advarsler, ...maengdeAdvarsler(udkast)] };
 }
 
@@ -256,9 +260,9 @@ function laesBlok(svar: Record<string, unknown>): Laest {
   return { ok: true, opskrifter };
 }
 
-/** Styrken er ikke en del af formatet. Kom den med udefra, kunne den slå advarslen om meget spiritus fra. */
+/** Styrke og varenøgle er ikke en del af formatet. Kom de med udefra, kunne de slå advarsler og allergener fra. */
 const udenProcent = (o: unknown): unknown =>
-  objekt(o) && Array.isArray(o.ingredienser) ? { ...o, ingredienser: o.ingredienser.map((i: unknown) => (objekt(i) ? { ...i, procent: undefined } : i)) } : o;
+  objekt(o) && Array.isArray(o.ingredienser) ? { ...o, ingredienser: o.ingredienser.map((i: unknown) => (objekt(i) ? { ...i, procent: undefined, vare: undefined } : i)) } : o;
 
 /** Samme kontrol til brugerens egen formular. */
 export function proevUdkast(v: unknown): { ok: true; fundet: Fundet } | { ok: false; fejl: string } {
@@ -271,7 +275,7 @@ export function proevUdkast(v: unknown): { ok: true; fundet: Fundet } | { ok: fa
 }
 
 /** Usynlige tegn og ekstra mellemrum må ikke få to ens navne til at se forskellige ud for appen. */
-const rens = (s: string) => s.normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('da');
+const rens = (s: string) => s.normalize('NFKC').replace(/[\p{Cf}\p{Default_Ignorable_Code_Point}\u2800]/gu, '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('da');
 const ens = (a: string, b: string) => rens(a) === rens(b);
 
 /** Findes navnet? Skolens opskrifter kan aldrig erstattes. */

@@ -19,6 +19,7 @@ const ogsaa: Record<string, string> = {
   jägermeister: 'jaegermeister', galliano: 'galliano', 'red bull': 'energidrik',
   'blue curacao': 'blaa-curacao', 'blue curaçao': 'blaa-curacao', 'blå curacao': 'blaa-curacao', mangosaft: 'mangosirup',
   'cuba caramel': 'karamelvodka', cocio: 'kakaomaelk', chokolademælk: 'kakaomaelk', bananlikør: 'pisang-ambon', fanta: 'appelsinsodavand',
+  isterninger: 'is', is: 'is', isterning: 'is', 'knust is': 'is', 'røget whisky': 'roeget-whisky', agurkelage: 'agurkelage', 'espresso eller stærk kaffe': 'espresso',
   pastis: 'pernod', ricard: 'pernod', 'rød sodavand': 'roed-sodavand', hindbærsodavand: 'roed-sodavand', 'faxe kondi': 'citronsodavand',
   'vildbrus ribs': 'ribsbrus', 'vildbrus havtorn': 'havtornbrus', ribsbrus: 'ribsbrus', havtornbrus: 'havtornbrus',
   baileys: 'irsk-floedelikoer', flødelikør: 'irsk-floedelikoer', sprite: 'citronsodavand', '7up': 'citronsodavand', 'grand marnier': 'triple-sec', æble: 'aeble', hindbær: 'hindbaer',

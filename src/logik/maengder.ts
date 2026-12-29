@@ -32,7 +32,7 @@ export function maengder(valgte: { drink: Planlagt; antal: number }[], har: Read
       sum.set(id, x);
       const laeg = (enhed: string, n: number) => (x[enhed] = (x[enhed] ?? 0) + n * antal);
       const n = i.maengde ?? 0;
-      const ml = i.enhed === 'ml' ? n : i.enhed === 'top op' || i.maengde === null ? (i.skoenMl ?? 0) : ML[i.enhed] ? n * ML[i.enhed]! : null;
+      const ml = i.enhed === 'ml' ? n : i.enhed === 'top op' || i.maengde === null ? (i.skoenMl ?? 0) : Object.hasOwn(ML, i.enhed) ? n * ML[i.enhed]! : null;
       if (id === 'sukker') laeg('g', i.vare in SUKKER && ml !== null ? ml * SUKKER[i.vare]! : i.enhed === 'ml' ? n : n * (GRAM[i.enhed] ?? 0));
       else if (id === 'mynte') laeg('blade', i.enhed === 'kviste' ? n * BLADE_PR_KVIST : n);
       else if (id === 'espresso') laeg('stk', ml !== null ? ml / (i.vare === 'kaffe' ? 120 : 30) : n);
@@ -44,11 +44,11 @@ export function maengder(valgte: { drink: Planlagt; antal: number }[], har: Read
   for (const [id, x] of sum) {
     const ml = x.ml ?? 0;
     let t = '';
-    if (id in SAFT) t = `ca. ${Math.ceil(ml / SAFT[id]! + (x.stk ?? 0) - 1e-9)} stk.`;
+    if (Object.hasOwn(SAFT, id)) t = `ca. ${Math.ceil(ml / SAFT[id]! + (x.stk ?? 0) - 1e-9)} stk.`;
     else if (id === 'sukker') t = x.g ? `ca. ${op(x.g, 5)} g` : '';
     else if (id === 'mynte') t = `ca. ${Math.ceil(x.blade ?? 0)} blade${(x.blade ?? 0) > BLADE_PR_KVIST ? ` (cirka ${Math.ceil(x.blade! / BLADE_PR_KVIST)} kviste)` : ''}`;
     else if (id === 'espresso') t = `${Math.ceil((x.stk ?? 0) - 1e-9)} kopper`.replace(/^1 kopper/, '1 kop');
-    else if (id === 'ingefaer') t = `ca. ${Math.ceil(x.stk ?? 0)} skiver`;
+    else if (id === 'ingefaer') t = `ca. ${Math.ceil((x.stk ?? 0) + ml / 5)} skiver`;
     else if (id === 'worcestersauce') t = 'et par stænk pr. drink';
     else if (id === 'salt' && !x.ml && !x.tsk && !x.stk) t = 'et nip pr. drink';
     else if (id === 'agurk') t = `ca. ${Math.ceil((x.stk ?? 0) / 20 + ml / 200 - 1e-9)} stk.`;

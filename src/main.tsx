@@ -1,10 +1,11 @@
 import { render } from 'preact';
 import { Component, type ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { indlaes, useTilstand } from './data/tilstand';
 import { Ikon, type IkonNavn } from './komponenter/tegninger';
 import { startPwa, usePwa } from './pwa';
 import { useRute } from './rute';
+import { meldSide } from './side';
 import { Barskab } from './skaerme/Barskab';
 import { ClaudeKort, Hent, Spoerg } from './skaerme/Claude';
 import { Egen } from './skaerme/Egen';
@@ -76,17 +77,9 @@ function App() {
     moerktSystem.addEventListener('change', visTema);
     return () => moerktSystem.removeEventListener('change', visTema);
   }, []);
-  const foerste = useRef(true);
   useEffect(() => {
     scrollTo(0, 0);
-    // Skærmlæsere skal høre, at siden er skiftet, præcis som ved et almindeligt sideskift.
-    const h1 = document.querySelector<HTMLElement>('main h1');
-    document.title = h1 ? `${h1.textContent} - Cocktailskolen` : 'Cocktailskolen';
-    if (h1 && !foerste.current) {
-      h1.tabIndex = -1;
-      h1.focus({ preventScroll: true });
-    }
-    foerste.current = false;
+    meldSide();
   }, [sti]);
 
   if ((a === 'opskrifter' || a === 'egen') && c === 'lav') return <Vaern key={location.hash}><Lav rute={rute} /></Vaern>;
@@ -144,5 +137,7 @@ startPwa();
 navigator.storage?.persist?.().catch(() => {});
 indlaes().then(() => {
   visTema();
-  render(<App />, document.getElementById('app')!);
+  const app = document.getElementById('app')!;
+  app.replaceChildren(); // Ventebeskeden fra index.html.
+  render(<App />, app);
 });

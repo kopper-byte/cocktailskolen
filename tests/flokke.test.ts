@@ -42,7 +42,7 @@ it('seksten shots og otte kander, og ingen er mærket som bekræftet', () => {
     expect(o.versioner.iba).toBeUndefined();
     for (const v of Object.values(o.versioner)) {
       expect(v.verificeret).toBe(false);
-      expect(v.glas).toBe(o.familie === 'Shot' ? 'shot' : 'kande');
+      expect(v.glas).toBe(o.id === 'jagerbomb' ? 'lavt' : o.familie === 'Shot' ? 'shot' : 'kande');
       expect(!!v.portioner, o.id).toBe(o.familie === 'Kande');
       if (v.kilde && !facit[o.id]) throw new Error(`${o.id} mangler facit`);
     }

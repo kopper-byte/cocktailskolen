@@ -366,8 +366,9 @@ export function Drik({ id, version }: { id?: string; version: Version }) {
   );
 }
 
-export const DrinkTegning = ({ id, version, navn }: { id?: string; version: Version; navn?: string }) => (
-  <svg class="drinkbillede" viewBox="0 0 120 134" role="img" aria-label={billedtekst(version, navn)}>
+/** Står altid ved siden af navnet, så skærmlæsere springer den over. */
+export const DrinkTegning = ({ id, version }: { id?: string; version: Version }) => (
+  <svg class="drinkbillede" viewBox="0 0 120 134" aria-hidden="true">
     <Drik id={id} version={version} />
   </svg>
 );

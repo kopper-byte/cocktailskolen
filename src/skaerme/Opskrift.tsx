@@ -128,7 +128,7 @@ export function Opskrift({ rute }: { rute: Rute }) {
   const kunFri = !o.versioner.iba && !o.versioner.skole;
   const allergener = new Map<string, boolean>();
   for (const i of version.ingredienser)
-    for (const a of varer[i.vare]!.allergener ?? []) allergener.set(a, (allergener.get(a) ?? true) && !!i.valgfri);
+    for (const a of [...(varer[i.vare]!.allergener ?? []), ...(i.allergener ?? [])]) allergener.set(a, (allergener.get(a) ?? true) && !!i.valgfri);
   const lektion = findLektion(o.lektion);
   const tid = Object.hasOwn(tider, o.id) ? tider[o.id] : undefined;
 

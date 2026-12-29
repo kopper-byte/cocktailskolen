@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { gemKladderTilGenstart } from './komponenter/husk';
 
 let ventende: ServiceWorker | null = null;
 /** Brugeren har trykket Opdatér i denne fane. */
@@ -8,6 +9,11 @@ let foraeldet = false;
 const lyttere = new Set<() => void>();
 const sig = () => lyttere.forEach((f) => f());
 
+const genstart = () => {
+  gemKladderTilGenstart();
+  location.reload();
+};
+
 export function startPwa() {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
 
@@ -16,7 +22,7 @@ export function startPwa() {
   sw.addEventListener('controllerchange', () => {
     if (trykket) {
       trykket = false;
-      location.reload();
+      genstart();
     } else if (styret) {
       foraeldet = true;
       sig();
@@ -50,7 +56,7 @@ export function usePwa() {
   return {
     nyVersion: ventende !== null || foraeldet,
     opdater: () => {
-      if (foraeldet) return location.reload();
+      if (foraeldet) return genstart();
       trykket = true;
       ventende?.postMessage('opdater');
     },

@@ -2,7 +2,8 @@ import type { IndkoebPost } from '../data/db';
 import { useState } from 'preact/hooks';
 import { gem, har, nu, nytId, tilstand, useTilstand } from '../data/tilstand';
 import { mettesDrinks } from '../indhold/mette';
-import { findOpskrift, opskrifter, standard } from '../indhold/opskrifter';
+import { findOpskrift, opskrifter, standard, standardVersion } from '../indhold/opskrifter';
+import type { Opskrift, VersionId } from '../indhold/typer';
 import { findSkabsvare } from '../indhold/skab';
 import { Tilbage } from '../komponenter/smaating';
 import { DrinkTegning } from '../komponenter/DrinkTegning';
@@ -32,8 +33,17 @@ const laegPaa = (koeb: Koeb[], liste: Record<string, IndkoebPost>, plan?: boolea
     ...(plan && tilstand().indstillinger.planLagt === '' && { indstillinger: { planLagt: aftryk(tilstand()) } }),
   });
 
+const FRI = '~alkoholfri';
+/** Vælges den alkoholfri udgave af en drink med alkohol, får den sin egen nøgle, så listen ikke fyldes med spiritus. */
+export const planNoegle = (o: Opskrift, v: VersionId) => (v === 'alkoholfri' && standardVersion(o) !== 'alkoholfri' ? o.id + FRI : o.id);
+/** Opskriften bag en nøgle i planen. */
+export function planOpskrift(id: string): Opskrift | undefined {
+  if (!id.endsWith(FRI)) return findOpskrift(id);
+  const o = findOpskrift(id.slice(0, -FRI.length));
+  return o?.versioner.alkoholfri && { ...o, navn: `${o.navn} uden alkohol`, versioner: { alkoholfri: o.versioner.alkoholfri }, pynt: [], udskiftninger: [] };
+}
 /** Valgte drinks, der stadig findes. */
-export const valgteIds = (plan: Record<string, number>, egne: Record<string, unknown>) => Object.keys(plan).filter((id) => findOpskrift(id) || id in egne);
+export const valgteIds = (plan: Record<string, number>, egne: Record<string, unknown>) => Object.keys(plan).filter((id) => planOpskrift(id) || Object.hasOwn(egne, id));
 const saetAntal = (id: string, n: number) => {
   const plan = { ...tilstand().indstillinger.plan };
   if (n > 0) plan[id] = Math.min(n, 24);
@@ -71,6 +81,7 @@ function beregnPlan(t: ReturnType<typeof tilstand>) {
   const mine = har(t.skab);
   const alle: Planlagt[] = [
     ...sorteret.map((o) => ({ id: o.id, navn: o.navn, opskrift: o })),
+    ...Object.keys(plan).filter((id) => id.endsWith(FRI)).flatMap((id) => planOpskrift(id) ?? []).map((o) => ({ id: o.id + FRI, navn: o.navn, opskrift: o })),
     ...Object.values(t.opskrifter).map((e) => ({ id: e.id, navn: e.navn, egen: e })),
   ];
   const valgte = alle.filter((d) => d.id in plan);
@@ -285,10 +296,10 @@ export function Mette({ fra }: { fra: string | null }) {
   });
   const kan = alle.filter((x) => !x.s.mangler.length);
   const ikke = alle.filter((x) => x.s.mangler.length).sort((a, b) => Number(!!a.gaet) - Number(!!b.gaet) || a.s.mangler.length - b.s.mangler.length);
-  const Kort = ({ x }: { x: (typeof alle)[number] }) => (
-    <li>
+  const kort = (x: (typeof alle)[number]) => (
+    <li key={x.id}>
       <a href={`#/opskrifter/${x.id}`} class="raekke">
-        <DrinkTegning id={x.o.id} version={standard(x.o)} navn={x.o.navn} />
+        <DrinkTegning id={x.o.id} version={standard(x.o)} />
         <span>
           <strong style={`--tegn:${laengsteOrd(x.o.navn)}`}>{x.o.navn}</strong>
           <span class="lille">{x.tekst}</span>
@@ -319,13 +330,13 @@ export function Mette({ fra }: { fra: string | null }) {
       {kan.length > 1 && (
         <section>
           <h2>Kan også laves nu</h2>
-          <ul class="liste mettes">{kan.slice(1).map((x) => <Kort key={x.id} x={x} />)}</ul>
+          <ul class="liste mettes">{kan.slice(1).map(kort)}</ul>
         </section>
       )}
       {ikke.length > 0 && (
         <section>
           <h2>Mangler lidt</h2>
-          <ul class="liste mettes">{ikke.map((x) => <Kort key={x.id} x={x} />)}</ul>
+          <ul class="liste mettes">{ikke.map(kort)}</ul>
         </section>
       )}
       <section>

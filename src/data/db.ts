@@ -29,6 +29,8 @@ export interface Fremskridt {
   forkerte: number[];
   dato: string;
   /** Kun modulprøver: hvilke punkter på tjeklisten der er krydset af. */
+  /** Spørgsmål fra tidligere lektioner, der drillede i modulprøven, fx "1.2#0". */
+  drillede?: string[];
   tjek?: number[];
 }
 
@@ -144,8 +146,8 @@ export function rensIndstillinger(g: Record<string, unknown>): Indstillinger {
     smag: Array.isArray(g.smag) ? SMAGE.filter((s) => (g.smag as unknown[]).includes(s)) : [],
     undgaa: typeof g.undgaa === 'string' ? g.undgaa : '',
     ventClaude: typeof g.ventClaude === 'number' ? g.ventClaude : 0,
-    plan: g.plan && typeof g.plan === 'object' && !Array.isArray(g.plan) ? Object.fromEntries(Object.entries(g.plan).filter(([id, n]) => id.length <= 80 && Number.isInteger(n) && n >= 1 && n <= 24).slice(0, 200)) : {},
-    planLagt: typeof g.planLagt === 'string' && g.planLagt.length < 20000 ? g.planLagt : '',
+    plan: g.plan && typeof g.plan === 'object' && !Array.isArray(g.plan) ? Object.fromEntries(Object.entries(g.plan).filter(([id, n]) => id.length <= 80 && Number.isInteger(n) && n >= 1 && n <= 24).slice(0, 2000)) : {},
+    planLagt: typeof g.planLagt === 'string' && g.planLagt.length < 200000 ? g.planLagt : '',
   };
 }
 export const hentIndstillinger = async () => rensIndstillinger(await hentAlle('indstillinger'));

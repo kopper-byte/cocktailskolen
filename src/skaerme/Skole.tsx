@@ -1,3 +1,4 @@
+import { meldSide } from '../side';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { gemFremskridt, hentFremskridt, type Fremskridt } from '../data/db';
 import { findOpskrift } from '../indhold/opskrifter';
@@ -24,6 +25,9 @@ export function Skole({ rute }: { rute: Rute }) {
       saetAlle({});
     });
   }, []);
+  useEffect(() => {
+    if (alle) meldSide();
+  }, [!alle]);
   if (!alle) return <main />;
 
   const gem: Gem = (id, f) => {
@@ -84,7 +88,7 @@ function Oversigt({ alle }: { alle: Alle }) {
                 href={`#/skole/proeve/${m.nr}`}
                 titel="Praktisk prøve"
                 under={p ? `Tjekliste: ${p.tjek?.length ?? 0} af ${m.proeve.tjek.length}` : m.proeve.opskrift ? findOpskrift(m.proeve.opskrift)!.navn : 'Din egen drink'}
-                taget={!!p}
+                taget={!!p && ((p.tjek?.length ?? 0) > 0 || p.rigtige + p.forkerte.length > 0)}
               />
             </ul>
           </section>
@@ -193,7 +197,7 @@ function Proeve({ m, alle, gem }: { m: Modul; alle: Alle; gem: Gem }) {
   // Spørgsmålene vælges én gang, når prøven åbnes, så de ikke skifter undervejs.
   const repetition = useMemo(() => vaelgRepetition(moduler, m.nr, alle), []);
   const naeste = moduler.find((x) => x.nr === m.nr + 1);
-  const gemProeve = (t: number[], q: { rigtige: number; forkerte: number[] }) => gem(id, { ...q, tjek: t, dato: iDag() });
+  const gemProeve = (t: number[], q: { rigtige: number; forkerte: number[] }, drillede = gemt?.drillede) => gem(id, { ...q, tjek: t, dato: iDag(), ...(drillede && { drillede }) });
 
   const kryds = (i: number) => {
     const ny = tjek.includes(i) ? tjek.filter((x) => x !== i) : [...tjek, i];
@@ -231,7 +235,7 @@ function Proeve({ m, alle, gem }: { m: Modul; alle: Alle; gem: Gem }) {
           faerdig={(forkerte) => {
             const q = { rigtige: repetition.length - forkerte.length, forkerte };
             saetQuiz(q);
-            gemProeve(tjek, q);
+            gemProeve(tjek, q, forkerte.map((i) => `${repetition[i]!.lektion}#${repetition[i]!.nr}`));
           }}
         />
       </section>

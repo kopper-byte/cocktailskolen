@@ -6,7 +6,7 @@ import { laengsteOrd } from '../komponenter/Plakatnavn';
 import { Tilbage } from '../komponenter/smaating';
 import { opremsning } from '../logik/barskab';
 import { foreslaa, oenskeNavn, styrkeNavn, type Forslag, type Oenske, type Styrke, type Valg } from '../logik/smag';
-import { Valgknap, valgteIds } from './Plan';
+import { Valgknap, planNoegle, valgteIds } from './Plan';
 
 const smage: Oenske[] = ['frisk', 'soed', 'sur', 'bitter'];
 const noter: Oenske[] = ['frugt', 'urter', 'bobler', 'krydret', 'kaffe', 'cremet'];
@@ -43,7 +43,7 @@ export function Smag() {
   const ramt = fundet.filter((f) => f.passer.length === n).length;
   const visAntal = valgtNoget && !fremme;
   const antalValgt = valgteIds(t.indstillinger.plan, t.opskrifter).length;
-  const Chips = ({ navn, valgmuligheder }: { navn: string; valgmuligheder: Oenske[] }) => (
+  const chips = ({ navn, valgmuligheder }: { navn: string; valgmuligheder: Oenske[] }) => (
     <div class="chips" role="group" aria-label={navn}>
       {valgmuligheder.map((x) => (
         <button key={x} class="chip" aria-pressed={valg.oensker.includes(x)} onClick={() => saet({ oensker: valg.oensker.includes(x) ? valg.oensker.filter((y) => y !== x) : [...valg.oensker, x] })}>
@@ -52,10 +52,10 @@ export function Smag() {
       ))}
     </div>
   );
-  const Linje = ({ f }: { f: Forslag }) => (
-    <li class="medvalg">
+  const linje = (f: Forslag) => (
+    <li key={f.opskrift.id} class="medvalg">
       <a href={`#/opskrifter/${f.opskrift.id}${f.id === standardVersion(f.opskrift) ? '' : `?v=${f.id}`}`} class="raekke">
-        <DrinkTegning id={f.id === standardVersion(f.opskrift) ? f.opskrift.id : undefined} version={f.version} navn={f.opskrift.navn} />
+        <DrinkTegning id={f.id === standardVersion(f.opskrift) ? f.opskrift.id : undefined} version={f.version} />
         <span>
           <strong style={`--tegn:${laengsteOrd(f.opskrift.navn)}`}>{f.opskrift.navn}</strong>
           <span class="daempet lille">{f.id === standardVersion(f.opskrift) ? f.opskrift.kort : 'Den alkoholfri udgave.'}</span>
@@ -63,7 +63,7 @@ export function Smag() {
           <span class="lille">{f.mangler.length ? (f.mangler.length > 3 ? `Du mangler ${f.mangler.length} ting` : `Du mangler ${opremsning(f.mangler)}`) : 'Du har det hele'}</span>
         </span>
       </a>
-      <Valgknap id={f.opskrift.id} navn={f.opskrift.navn} />
+      <Valgknap id={planNoegle(f.opskrift, f.id)} navn={f.id === standardVersion(f.opskrift) ? f.opskrift.navn : `${f.opskrift.navn} uden alkohol`} />
     </li>
   );
   const bedst = vist.filter((f) => f.passer.length === n);
@@ -76,11 +76,11 @@ export function Smag() {
       <p class="intro">Vælg en eller flere. Så finder vi noget.</p>
       <section>
         <h2>Den skal være</h2>
-        <Chips navn="Den skal være" valgmuligheder={smage} />
+        {chips({ navn: 'Den skal være', valgmuligheder: smage })}
       </section>
       <section>
         <h2>Gerne med</h2>
-        <Chips navn="Gerne med" valgmuligheder={noter} />
+        {chips({ navn: 'Gerne med', valgmuligheder: noter })}
       </section>
       <section>
         <h2>Styrke</h2>
@@ -122,12 +122,12 @@ export function Smag() {
             {bedst.length ? 'Det passer' : 'Det kommer tættest på'}
           </h2>
           {valg.styrke === 'fri' && <p class="lille daempet">Smagen er vurderet ud fra udgaven med alkohol, hvis drinken har en. Den alkoholfri kan smage lidt anderledes.</p>}
-          {valg.mild && <p class="lille daempet">Vin, frugt og bobler kan stadig have lidt syre.</p>}
-          <ul class="liste snor">{(bedst.length ? bedst : andre).map((f) => <Linje key={f.opskrift.id} f={f} />)}</ul>
+          {valg.mild && <p class="lille daempet">Vin, frugt og sodavand kan stadig være syrlige. Det gælder især havtorn og passionsfrugt.</p>}
+          <ul class="liste snor">{(bedst.length ? bedst : andre).map(linje)}</ul>
           {bedst.length > 0 && andre.length > 0 && (
             <>
               <h2 class="mellemrum">Det kommer tæt på</h2>
-              <ul class="liste snor">{andre.map((f) => <Linje key={f.opskrift.id} f={f} />)}</ul>
+              <ul class="liste snor">{andre.map(linje)}</ul>
             </>
           )}
           {vist.length < fundet.length && (

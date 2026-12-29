@@ -119,6 +119,7 @@ export const flere: Opskrift[] = [
       iba: {
         ...iba('paloma'), metode: 'byg', glas: 'hoejt', garniture: 'Limeskive',
         ingredienser: [ml('tequila', 50), ml('lime', 5), i('salt', null, 'top op', { omtrent: 'et nip' }), ml('grapesodavand', 100, { top: true })],
+        noter: ['Grape kan ændre virkningen af en del slags medicin. Tager du medicin, så spørg på apoteket først.'],
         trin: [
           { tekst: 'Hæld tequila og limesaft i glasset.', brug: ['tequila', 'lime'] },
           { tekst: 'Fyld op med is, og drys salt over.', brug: ['salt'] },
@@ -129,6 +130,7 @@ export const flere: Opskrift[] = [
       alkoholfri: {
         ...skolen, metode: 'byg', glas: 'hoejt', garniture: 'Limeskive',
         ingredienser: [ml('lime', 10), i('salt', null, 'top op', { omtrent: 'et nip' }), ml('grapesodavand', 150, { top: true })],
+        noter: ['Grape kan ændre virkningen af en del slags medicin. Tager du medicin, så spørg på apoteket først.'],
         trin: [
           { tekst: 'Fyld glasset med is. Hæld limesaft over, og drys salt på.', brug: ['lime', 'salt'] },
           { tekst: 'Hæld kold grapesodavand i langs kanten, og rør roligt.', brug: ['grapesodavand'] },
@@ -291,7 +293,7 @@ export const flere: Opskrift[] = [
           { tekst: 'Læg sukkerknalden i røreglasset, dryp bitters på, og mas den.', brug: ['sukker', 'peychaud'] },
           { tekst: 'Hæld cognacen i, og rør, til sukkeret er væk.', brug: ['cognac'] },
           roer(),
-          { tekst: 'Smid isen og det overskydende absint ud af glasset. Si drinken op uden is.' },
+          { tekst: 'Smid isen og den overskydende absint ud af glasset. Si drinken op uden is.' },
           { tekst: 'Klem citronskallen over glasset.' },
         ],
       },

@@ -103,6 +103,7 @@ export const flokke: Opskrift[] = [
       skole: {
         ...difford('1143/lemon-drop-shot'), ...shot, metode: 'ryst', garniture: 'Citronskive med sukker',
         ingredienser: [ml('vodka', 15), ml('triple-sec', 15), ml('citron', 15)],
+        noter: ['Med smeltevand fylder den mere end et almindeligt shotglas på 3 til 5 cl. Er dine glas små, så rækker den til to.'],
         trin: [maalOp(['vodka', 'triple-sec', 'citron']), ryst(), siShot, { tekst: 'Dyp en citronskive i sukker, og server den til.' }],
       },
       alkoholfri: {
@@ -123,6 +124,7 @@ export const flokke: Opskrift[] = [
       skole: {
         ...difford('15752/green-tea-shot'), ...shot, metode: 'ryst', garniture: 'Ingen',
         ingredienser: [ml('irsk-whiskey', 15), ml('ferskenlikoer', 15), ml('lime', 10), ml('sirup-2-1', 2.5), ml('citronsodavand', 15, { top: true })],
+        noter: ['Med smeltevand fylder den mere end et almindeligt shotglas på 3 til 5 cl. Er dine glas små, så rækker den til to.'],
         trin: [maalOp(['irsk-whiskey', 'ferskenlikoer', 'lime', 'sirup-2-1']), ryst(), siShot, { tekst: 'Hæld lidt sodavand i hvert glas.', brug: ['citronsodavand'] }],
       },
       alkoholfri: {
@@ -146,12 +148,12 @@ export const flokke: Opskrift[] = [
         ...skolen, ...shot, metode: 'ryst', garniture: 'Én kaffebønne',
         ingredienser: [ml('vodka', 15), ml('kaffelikoer', 10), ml('espresso', 12), ml('sirup', 3)],
         noter: ['Skåret ned fra appens egen Espresso Martini.'],
-        trin: [maalOp(['vodka', 'kaffelikoer', 'espresso', 'sirup']), ryst(15), siShot, { tekst: 'Læg en kaffebønne på skummet.' }],
+        trin: [{ tekst: 'Lav espressoen, og lad den stå i 5 minutter, så den ikke er rygende varm.' }, maalOp(['vodka', 'kaffelikoer', 'espresso', 'sirup']), { ...ryst(15), tekst: 'Fyld helt op med is. Luk, og ryst hårdt. Åbn forsigtigt bagefter. Brug en rigtig shaker her, ikke et syltetøjsglas. Glas kan revne, når lun kaffe møder is.' }, siShot, { tekst: 'Læg en kaffebønne på skummet.' }],
       },
       alkoholfri: {
         ...skolen, ...shot, metode: 'ryst', garniture: 'Én kaffebønne',
         ingredienser: [ml('espresso', 25), ml('sirup', 10)],
-        trin: [maalOp(['espresso', 'sirup']), ryst(15), siShot],
+        trin: [{ tekst: 'Lav espressoen, og lad den stå i 5 minutter, så den ikke er rygende varm.' }, maalOp(['espresso', 'sirup']), { ...ryst(15), tekst: 'Fyld helt op med is. Luk, og ryst hårdt. Åbn forsigtigt bagefter. Brug en rigtig shaker her, ikke et syltetøjsglas. Glas kan revne, når lun kaffe møder is.' }, siShot],
       },
     },
     udskiftninger: [], pynt: ['kaffeboenner'], lektion: '1.3',
@@ -164,7 +166,7 @@ export const flokke: Opskrift[] = [
     smagEfter: 'Lakrids, urter og sodavand. Smager den for meget af sodavand, så brug mindre af den.',
     versioner: {
       skole: {
-        ...difford('3060/jagerbomb'), ...shot, metode: 'byg', garniture: 'Ingen',
+        ...difford('3060/jagerbomb'), ...shot, glas: 'lavt', metode: 'byg', garniture: 'Ingen',
         ingredienser: [ml('jaegermeister', 30), ml('energidrik', 90, { top: true })],
         noter: ['Koffein kan skjule, hvor fuld du er. Det gør dig ikke mindre fuld. Hold dig til én, og drik vand til.', 'Traditionen er at lade shotglasset falde ned i det andet glas. Hæld det hellere i. Så er der ingen glasskår eller tænder at samle op.'],
         trin: [
@@ -173,7 +175,7 @@ export const flokke: Opskrift[] = [
         ],
       },
       alkoholfri: {
-        ...skolen, ...shot, metode: 'byg', garniture: 'Ingen',
+        ...skolen, ...shot, glas: 'lavt', metode: 'byg', garniture: 'Ingen',
         ingredienser: [ml('sort-te', 25), ml('sirup', 5), ml('citronsodavand', 60, { top: true })],
         noter: ['Hverken alkohol eller energidrik. Teen har dog lidt koffein.'],
         trin: [
@@ -284,6 +286,7 @@ export const flokke: Opskrift[] = [
       alkoholfri: {
         ...skolen, ...shot, metode: 'byg', garniture: 'Ingen',
         ingredienser: [ml('lime', 8), ml('agavesirup', 5), ml('ingefaeroel', 40, { top: true })],
+        noter: ['Kig på etiketten, for enkelte ginger beers har alkohol i.'],
         trin: [
           { tekst: 'Rør lime og agavesirup sammen i glasset.', brug: ['lime', 'agavesirup'] },
           { tekst: 'Hæld kold ginger beer i, og drik med det samme.', brug: ['ingefaeroel'] },
@@ -356,6 +359,7 @@ export const flokke: Opskrift[] = [
       skole: {
         ...difford('142/baby-woo-woo'), ...shot, metode: 'ryst', garniture: 'Limebåd',
         ingredienser: [ml('vodka', 15), ml('ferskenlikoer', 15), ml('tranebaerjuice', 15)],
+        noter: ['Med smeltevand fylder den mere end et almindeligt shotglas på 3 til 5 cl. Er dine glas små, så rækker den til to.'],
         trin: [maalOp(['vodka', 'ferskenlikoer', 'tranebaerjuice']), ryst(), siShot],
       },
       alkoholfri: {
@@ -491,7 +495,7 @@ export const flokke: Opskrift[] = [
         ...skolen, ...kanden, portioner: 8, garniture: 'Mynte og limeskiver',
         ingredienser: [ml('sirup', 180), i('mynte', 40, 'blade', { ca: true }), ml('lime', 200), ml('danskvand', 1000, { top: true })],
         trin: [
-          { tekst: 'Varm siruppen op med mynten, lad den trække i fem minutter, og si den ned i kanden.', brug: ['sirup', 'mynte'], timer: { sek: 300, navn: 'Træk' } },
+          { tekst: 'Varm siruppen op med mynten, lad den trække i fem minutter, og si den ned i kanden. Lad den blive kold.', brug: ['sirup', 'mynte'], timer: { sek: 300, navn: 'Træk' } },
           { tekst: 'Hæld limesaft i, og stil kanden på køl.', brug: ['lime'] },
           { tekst: 'Hæld koldt danskvand i, og server i glas med is.', brug: ['danskvand'] },
         ],

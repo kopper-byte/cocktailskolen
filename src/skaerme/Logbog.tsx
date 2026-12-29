@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { hent, type LogPost } from '../data/db';
-import { gem, nu, nytId, useTilstand } from '../data/tilstand';
+import { find, gem, nu, nytId, useTilstand } from '../data/tilstand';
 import { findOpskrift, opskrifter } from '../indhold/opskrifter';
 import { Scene } from '../komponenter/Scene';
 import { Felt, Tilbage, dansk, iDag } from '../komponenter/smaating';
@@ -15,7 +15,8 @@ export function Logbog({ rute }: { rute: Rute }) {
   const t = useTilstand();
   const id = rute.dele[1];
   if (id === 'ny') return <Skriv key={rute.valg.get('o')} o={rute.valg.get('o') ?? undefined} />;
-  if (id) return t.logbog[id] ? <Skriv key={id} id={id} post={t.logbog[id]} /> : <IkkeFundet />;
+  const valgt = id ? find(t.logbog, id) : undefined;
+  if (id) return valgt ? <Skriv key={id} id={id} post={valgt} /> : <IkkeFundet />;
   const poster = Object.entries(t.logbog).sort(([, a], [, b]) => b.dato.localeCompare(a.dato) || b.rettet.localeCompare(a.rettet));
   return (
     <main class="medscene">
@@ -68,7 +69,7 @@ async function formindsk(fil: File): Promise<string> {
 
 function Skriv({ id, post, o }: { id?: string; post?: LogPost; o?: string }) {
   const t = useTilstand();
-  const kendt = (x?: string) => (x ? (findOpskrift(x)?.navn ?? t.opskrifter[x]?.navn) : undefined);
+  const kendt = (x?: string) => (x ? (findOpskrift(x)?.navn ?? find(t.opskrifter, x)?.navn) : undefined);
   const form = `log:${id ?? `ny:${o ?? ''}`}`;
   const [fraKladde] = useState(() => harKladde(form));
   const [drink, saetDrink] = useHusket(form, 'drink', post ? (kendt(post.opskrift) ? post.opskrift! : '') : kendt(o) ? o! : '');

@@ -13,7 +13,7 @@ const skumRyst = (brug: string[]): Trin => ({ tekst: 'Mål det hele op i shakere
 const siPaaIs: Trin = { tekst: 'Si drinken op i et lavt glas med frisk is.' };
 const fyldIs: Trin = { tekst: 'Fyld glasset med is.' };
 const skal = (frugt: string): Trin => ({ tekst: `Klem ${frugt}skallen over glasset, og læg den i.` });
-const lidtHvide = (): Ingrediens => i('aeg', null, 'stk', { omtrent: 'et par dråber', valgfri: true, skoenMl: 1 });
+const lidtHvide = (): Ingrediens => i('aeg', null, 'stk', { omtrent: 'et par dråber', valgfri: true, skoenMl: 1, allergener: ['selleri'] });
 const krydderi = (): Ingrediens => i('tabasco', null, 'stænk', { omtrent: 'efter smag', navn: 'Tabasco, sellerisalt og peber', valgfri: true, skoenMl: 1 });
 
 export const kendte: Opskrift[] = [
@@ -249,7 +249,7 @@ export const kendte: Opskrift[] = [
     versioner: {
       iba: {
         ...iba('aviation'), metode: 'ryst', glas: 'coupe', garniture: 'Et cocktailkirsebær',
-        ingredienser: [ml('gin', 45), ml('maraschino', 15), ml('citron', 15), i('violetlikoer', 1, 'barske')],
+        ingredienser: [ml('gin', 45), ml('maraschino', 15), ml('citron', 15), i('violetlikoer', 1, 'barske', { skoenMl: 5 })],
         trin: [koelGlas, maalOp(['gin', 'maraschino', 'citron', 'violetlikoer']), ryst(), siOp, { tekst: 'Læg kirsebærret i, hvis du har et.' }],
       },
       alkoholfri: {
@@ -314,7 +314,7 @@ export const kendte: Opskrift[] = [
     versioner: {
       iba: {
         ...iba('singapore-sling'), metode: 'ryst', glas: 'hoejt', garniture: 'Ananas og et cocktailkirsebær',
-        ingredienser: [ml('gin', 30), ml('kirsebaerlikoer', 15), ml('triple-sec', 7.5), ml('benedictine', 7.5), ml('ananasjuice', 120), ml('lime', 15), ml('grenadine', 10), i('angostura', 1, 'stænk')],
+        ingredienser: [ml('gin', 30), ml('kirsebaerlikoer', 15), ml('triple-sec', 7.5), ml('benedictine', 7.5), ml('ananasjuice', 120), ml('lime', 15), ml('grenadine', 10), i('angostura', 1, 'stænk', { skoenMl: 1 })],
         noter: ['IBA bruger et stort, buet hurricaneglas. Et højt glas virker også.'],
         trin: [
           maalOp(['gin', 'kirsebaerlikoer', 'triple-sec', 'benedictine', 'ananasjuice', 'lime', 'grenadine', 'angostura']), ryst(),
@@ -374,7 +374,7 @@ export const kendte: Opskrift[] = [
     versioner: {
       iba: {
         ...iba('old-cuban'), metode: 'ryst', glas: 'coupe', garniture: 'Myntekvist',
-        ingredienser: [i('mynte', 8, 'blade'), ml('lagret-rom', 45), ml('lime', 22.5), ml('sirup', 30), i('angostura', 2, 'stænk'), ml('prosecco', 60, { top: true })],
+        ingredienser: [i('mynte', 8, 'blade'), ml('lagret-rom', 45), ml('lime', 22.5), ml('sirup', 30), i('angostura', 2, 'stænk', { skoenMl: 2 }), ml('prosecco', 60, { top: true })],
         noter: ['IBA skriver 6 til 8 mynteblade og champagne eller prosecco.', SIRUP_NOTE],
         trin: [
           koelGlas, maalOp(['mynte', 'lagret-rom', 'lime', 'sirup', 'angostura']), ryst(),
@@ -406,7 +406,7 @@ export const kendte: Opskrift[] = [
       iba: {
         ...iba('hemingway-special'), metode: 'ryst', glas: 'coupe', garniture: 'Ingen',
         ingredienser: [ml('lys-rom', 60), ml('grapejuice', 40), ml('maraschino', 15), ml('lime', 15)],
-        noter: ['IBA skriver kun "rom". Den lyse er skolens valg.'],
+        noter: ['IBA skriver kun "rom". Den lyse er skolens valg.', 'Grape kan ændre virkningen af en del slags medicin. Tager du medicin, så spørg på apoteket først.'],
         trin: [koelGlas, maalOp(['lys-rom', 'grapejuice', 'maraschino', 'lime']), ryst(), siOp],
       },
       alkoholfri: {

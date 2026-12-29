@@ -59,7 +59,7 @@ export function Opskrifter() {
           return (
             <li key={o.id} class="medvalg">
               <a href={`#/opskrifter/${o.id}`} class="raekke">
-                <DrinkTegning id={o.id} version={v} navn={o.navn} />
+                <DrinkTegning id={o.id} version={v} />
                 <span>
                   <strong style={`--tegn:${laengsteOrd(o.navn)}`}>{o.navn}</strong>
                   <span class="daempet lille">{o.kort}</span>
@@ -167,7 +167,7 @@ export function Opskrifter() {
             {egne.map((e) => (
               <li key={e.id} class="medvalg">
                 <a href={`#/egen/${e.id}`} class="raekke">
-                  <DrinkTegning version={tilVersion(e)} navn={e.navn} />
+                  <DrinkTegning version={tilVersion(e)} />
                   <span>
                     <strong style={`--tegn:${laengsteOrd(e.navn)}`}>{e.navn}</strong>
                     <span class="lille maerkelinje">

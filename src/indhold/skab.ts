@@ -61,7 +61,7 @@ export const skab: Skabsvare[] = [
   t('irsk-floedelikoer', 'Irsk flødelikør', 'flaske', 'Baileys og lignende. Til B-52 og Baby Guinness.', 'Der er ikke nogen god erstatning.', 'Følg etiketten, når den er åbnet. Der er fløde i.', 6),
   t('jaegermeister', 'Jägermeister', 'flaske', 'Tysk urtelikør. Til Jägerbomb, eller iskold for sig selv.', 'Der er ikke nogen god erstatning.', 'I fryseren.', 6),
   t('blaa-curacao', 'Blå curaçao', 'flaske', 'Appelsinlikør med blå farve. Til Isbjørn.', 'Triple sec. Så er drinken bare ikke blå.', STUE, 6),
-  t('karamelvodka', 'Karamelvodka', 'flaske', 'Fx Cuba Caramel. Til Champagnebrus, Laber Larve og Cuba Dumle.', 'Vaniljevodka.', STUE, 6),
+  t('karamelvodka', 'Karamelvodka', 'flaske', 'Fx Cuba Caramel. Til Champagnebrus, Laber Larve og Cuba Dumle. Tåler du ikke mælk, så læs etiketten.', 'Vaniljevodka.', STUE, 6),
   t('pisang-ambon', 'Pisang Ambon', 'flaske', 'Grøn bananlikør. Til Kung Fu.', 'En anden bananlikør.', STUE, 6),
   t('pernod', 'Pernod', 'flaske', 'Fransk anisspiritus. Til Kongen af Danmark.', 'En anden pastis, fx Ricard.', STUE, 6),
   t('sambuca', 'Sambuca', 'flaske', 'Sød anislikør. Til Slippery Nipple og Flatliner.', 'Der er ikke nogen god erstatning.', STUE, 6),
@@ -98,7 +98,7 @@ export const skab: Skabsvare[] = [
   t('grapejuice', 'Grapejuice', 'basis', 'Tør og let bitter. Til Sea Breeze og Hemingway Special.', 'En presset grapefrugt.', 'På køl, når den er åbnet.'),
   t('cola', 'Cola', 'basis', 'Til Cuba Libre og Long Island Iced Tea.', 'Der er ikke nogen god erstatning.', 'På køl, og åbn den først, når du skal bruge den.'),
   t('tomatjuice', 'Tomatjuice', 'basis', 'Til Bloody Mary. Vælg en tyk.', 'Der er ikke nogen god erstatning.', 'På køl, når den er åbnet.'),
-  t('worcestersauce', 'Worcestersauce', 'basis', 'Salt og syrlig. Indeholder som regel fisk.', 'Lidt sojasauce. Så er der soja i.', 'I skabet. Den holder længe.'),
+  t('worcestersauce', 'Worcestersauce', 'basis', 'Salt og syrlig. Indeholder som regel fisk.', 'Lidt sojasauce. Så er der soja og som regel hvede i.', 'I skabet. Den holder længe.'),
   t('tabasco', 'Tabasco', 'basis', 'Styrke i dråber til Bloody Mary og Flatliner.', 'En anden stærk sauce.', 'I skabet.'),
   t('vaniljesukker', 'Vaniljesukker', 'basis', 'Til Porn Star Martini.', 'Sukker og korn fra en vaniljestang.', 'Tørt og tæt lukket.'),
   t('ferskenjuice', 'Ferskenjuice', 'basis', 'Eller fersken-nektar. Til hvid sangria.', 'Ferskenpuré, tyndet med vand.', 'På køl, når den er åbnet.'),
@@ -114,6 +114,16 @@ export const skab: Skabsvare[] = [
   t('havtornis', 'Havtornis', 'basis', 'En frugtis til Havtorn.', 'En kugle havtornsorbet.', 'I fryseren.'),
   t('energidrik', 'Energidrik', 'basis', 'Til Jägerbomb.', 'Der er ikke nogen god erstatning.', 'På køl.'),
   t('agurkelage', 'Agurkelage', 'basis', 'Lagen fra et glas syltede agurker. Til Pickleback.', 'Lage fra oliven.', 'På køl i glasset.'),
+  t('sort-te', 'Sort te', 'basis', 'Giver bid i de alkoholfri udgaver.', 'Rooibos. Den er rundere og uden koffein.', 'Tørt og lukket.'),
+  t('groen-te', 'Grøn te', 'basis', 'Til den alkoholfri Green Tea Shot.', 'Hvid te.', 'Tørt og lukket.'),
+  t('enebaer', 'Tørrede enebær', 'basis', 'Koges til te i de alkoholfri udgaver af gindrinks.', 'Der er ikke nogen god erstatning.', 'Tørt og lukket.'),
+  t('kirsebaersaft', 'Kirsebærsaft', 'basis', 'Usødet. Til de alkoholfri udgaver af de røde drinks.', 'Tranebærjuice. Den er mere syrlig.', 'På køl, når den er åbnet.'),
+  t('druesaft', 'Hvid druesaft', 'basis', 'Til alkoholfri udgaver med hvid vermouth.', 'Æblejuice.', 'På køl, når den er åbnet.'),
+  t('alkoholfri-bitter', 'Alkoholfri bitter', 'basis', 'Til alkoholfri Negroni og lignende.', 'Der er ikke nogen god erstatning.', 'På køl, når den er åbnet.'),
+  t('alkoholfri-bobler', 'Alkoholfri bobler', 'basis', 'Til de alkoholfri spritzer.', 'Danskvand. Så er den mindre sød.', 'På køl, også før du åbner den.'),
+  t('stjerneanis', 'Stjerneanis', 'basis', 'Lakridssmag uden alkohol.', 'Fennikelfrø.', 'Tørt og lukket.'),
+  t('kakao', 'Kakaopulver', 'basis', 'Usødet. Til den alkoholfri Alexander.', 'Mørk chokolade, smeltet.', 'Tørt og lukket.'),
+  t('brombaer', 'Brombær', 'frisk', 'Til den alkoholfri Bramble.', 'Hindbær.', 'På køl. Frosne kan også bruges.'),
   t('salt', 'Salt', 'basis', 'Til saltkant, og et nip kan vække en flad drink.', 'Flagesalt, men det sidder dårligere på kanten.', 'Tørt.'),
   t('is', 'Isterninger', 'basis', 'Til alle drinks. Lav flere, end du tror.', 'Der er ikke nogen erstatning. Uden is er der ingen drink.', 'I en lukket pose i fryseren, så den ikke smager af naboen.'),
 
@@ -144,5 +154,5 @@ export const skab: Skabsvare[] = [
 export const findSkabsvare = (id: string) => skab.find((v) => v.id === id);
 
 /** Opskrifternes varer oversat til det, man har i skabet. null: skal aldrig købes. */
-const oversaet: Record<string, string | null> = { sirup: 'sukker', 'sirup-2-1': 'sukker', honningsirup: 'honning', kaffe: 'espresso', appelsinjuice: 'appelsin', vand: null };
-export const tilSkab = (vare: string): string | null => (vare in oversaet ? oversaet[vare]! : vare);
+const oversaet: Record<string, string | null> = { sirup: 'sukker', 'sirup-2-1': 'sukker', honningsirup: 'honning', kaffe: 'espresso', appelsinjuice: 'appelsin', vand: null, 'enebaer-te': 'enebaer' };
+export const tilSkab = (vare: string): string | null => (Object.hasOwn(oversaet, vare) ? oversaet[vare]! : vare);

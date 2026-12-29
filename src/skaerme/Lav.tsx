@@ -1,5 +1,6 @@
+import { brugerIs } from '../logik/barskab';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { useTilstand } from '../data/tilstand';
+import { find, useTilstand } from '../data/tilstand';
 import { tilVersion } from '../indhold/egne';
 import { findOpskrift, standardVersion } from '../indhold/opskrifter';
 import type { Version } from '../indhold/typer';
@@ -113,7 +114,7 @@ export function Lav({ rute }: { rute: Rute }) {
   const t = useTilstand();
   const id = rute.dele[1] ?? '';
   if (rute.dele[0] === 'egen') {
-    const e = t.opskrifter[id];
+    const e = find(t.opskrifter, id);
     if (!e) return <IkkeFundet />;
     const antal = laesAntal(rute.valg);
     return (
@@ -194,7 +195,7 @@ function LavTrin({ billede, id, navn, version, antal, hjem, smag }: LavValg) {
             <MaalListe ingredienser={version.ingredienser} antal={antal} metode={version.metode} />
             <p>
               {glasNavn[version.glas]}
-              {antal > 1 && ` × ${antal}`}, is og {version.garniture === 'Ingen' ? 'ingen pynt' : `pynt: ${version.garniture.toLocaleLowerCase('da')}`}.
+              {antal > 1 && ` × ${antal}`}{brugerIs(version) ? ', is' : ''} og {version.garniture === 'Ingen' ? 'ingen pynt' : `pynt: ${version.garniture.toLocaleLowerCase('da')}`}.
             </p>
             {raad && <p class="kort">{raad}</p>}
             <p class="lille daempet">
@@ -223,7 +224,7 @@ function LavTrin({ billede, id, navn, version, antal, hjem, smag }: LavValg) {
         )}
         {slut && (
           <div class="slut">
-            <DrinkTegning id={billede} version={version} navn={navn} />
+            <DrinkTegning id={billede} version={version} />
             <h1 ref={overskrift} tabIndex={-1}>
               Smag, før du gør mere
             </h1>

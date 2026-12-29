@@ -33,7 +33,7 @@ export const modul7: Modul = {
         {
           tekst: 'Hvilken familie hører en Margarita til?',
           svar: [
-            { tekst: 'Martini', forklaring: 'En Martini har vermouth og ingen citrus. Glasset snyder.' },
+            { tekst: 'Martini', forklaring: 'En klassisk Martini har vermouth og ingen citrus. Glasset snyder.' },
             { tekst: 'Sour', rigtigt: true, forklaring: 'Tequila er det stærke, lime det sure og triple sec det søde.' },
             { tekst: 'Highball', forklaring: 'Der er ingen bobler i, og den er ikke lang.' },
           ],

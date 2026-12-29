@@ -17,14 +17,14 @@ export function Slags({ familie }: { familie: 'Shot' | 'Kande' }) {
   const antalValgt = valgteIds(t.indstillinger.plan, t.opskrifter).length;
   const alle = opskrifter.filter((o) => o.familie === familie).sort((a, b) => a.navn.localeCompare(b.navn, 'da'));
   const fri = (o: Opskrift) => standardVersion(o) === 'alkoholfri';
-  const Liste = ({ os }: { os: Opskrift[] }) => (
+  const liste = (os: Opskrift[]) => (
     <ul class="liste snor">
       {os.map((o) => {
         const v = standard(o);
         return (
           <li key={o.id} class="medvalg">
             <a href={`#/opskrifter/${o.id}`} class="raekke">
-              <DrinkTegning id={o.id} version={v} navn={o.navn} />
+              <DrinkTegning id={o.id} version={v} />
               <span>
                 <strong style={`--tegn:${laengsteOrd(o.navn)}`}>{o.navn}</strong>
                 <span class="daempet lille">{o.kort}</span>
@@ -42,10 +42,10 @@ export function Slags({ familie }: { familie: 'Shot' | 'Kande' }) {
       <Tilbage til="#/opskrifter" navn="Opskrifter" />
       <h1>{tekst[familie].titel}</h1>
       <p class="intro">{tekst[familie].intro}</p>
-      <Liste os={alle.filter((o) => !fri(o))} />
+      {liste(alle.filter((o) => !fri(o)))}
       <h2 class="mellemrum">Uden alkohol</h2>
       <p class="lille daempet">De andre har også en alkoholfri udgave. Åbn opskriften, og vælg den øverst.</p>
-      <Liste os={alle.filter(fri)} />
+      {liste(alle.filter(fri))}
       {antalValgt > 0 && (
         <a class="valgbjaelke" href="#/barskab/plan?fra=opskrifter">
           {antalValgt} {antalValgt === 1 ? 'drink' : 'drinks'} valgt. Se, hvad du mangler

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { gem, har, nu, nytId, useTilstand } from '../data/tilstand';
+import { find, gem, har, nu, nytId, useTilstand } from '../data/tilstand';
 import { ENHEDER, tilVersion, type EgenOpskrift, type OpskriftUdkast } from '../indhold/egne';
 import { findOpskrift, opskrifter, standard } from '../indhold/opskrifter';
 import type { Glas, Metode, Opskrift } from '../indhold/typer';
@@ -12,7 +12,7 @@ import { opremsning } from '../logik/barskab';
 import { findDublet, proevUdkast } from '../logik/claude';
 import { tal } from '../logik/skalering';
 import { Kladdelinje } from '../komponenter/Kladdelinje';
-import { glem, harKladde, useHusket } from '../komponenter/husk';
+import { glem, harKladde, laesHusket, saetHusket, useHusket } from '../komponenter/husk';
 import { erstat, type Rute } from '../rute';
 import { KildeLinje, manglerIndkoeb } from './Claude';
 import { IkkeFundet, MaalOgAntal, NaesteGang, laesAntal } from './Opskrift';
@@ -23,8 +23,8 @@ interface Start {
   oprindelse: EgenOpskrift['oprindelse'];
 }
 let kladde: Start | null = null;
-/** Det sidste udkast fra Claude. Bliver, til det er gemt eller fortrudt, så mærke og kilde følger med. */
-let claudeStart: Start | null = null;
+/** Det sidste udkast fra Claude. Bliver, til det er gemt eller fortrudt, så mærke og kilde følger med, også hen over en opdatering. */
+const CLAUDE = 'claude-start';
 /** Slettet i dag. Tilbage-knappen skal ikke ende på en tom side. */
 const slettede = new Set<string>();
 function Slettet() {
@@ -39,7 +39,7 @@ export function Egen({ rute }: { rute: Rute }) {
   const t = useTilstand();
   const id = rute.dele[1]!;
   if (id === 'ny') return <Rediger af={rute.valg.get('af')} claude={rute.valg.has('claude')} />;
-  const e = t.opskrifter[id];
+  const e = find(t.opskrifter, id);
   if (!e) return slettede.has(id) ? <Slettet /> : <IkkeFundet />;
   return rute.dele[2] === 'ret' ? <Rediger e={e} /> : <Vis e={e} rute={rute} />;
 }
@@ -124,6 +124,8 @@ interface Raekke {
   enhed: (typeof ENHEDER)[number];
   valgfri: boolean;
   procent: string;
+  /** Varen bag navnet. Slippes, når navnet rettes. */
+  vare?: string;
 }
 const tomRaekke = (): Raekke => ({ navn: '', maengde: '', enhed: 'ml', valgfri: false, procent: '' });
 
@@ -132,8 +134,12 @@ function fraSkolen(o: Opskrift): OpskriftUdkast {
   const v = o.versioner.skole ?? standard(o);
   return {
     navn: `Min ${o.navn}`, type: 'eget-forslag', kilde: null, metode: v.metode, glas: v.glas,
-    ingredienser: v.ingredienser.map((i) => ({ navn: i.navn ?? varer[i.vare]!.navn, maengde: i.maengde, enhed: i.enhed as Raekke['enhed'], valgfri: !!i.valgfri })),
-    trin: v.trin.map((x) => x.tekst), garniture: v.garniture === 'Ingen' ? '' : v.garniture, allergener: [], hvorfor: '',
+    // "Et par dråber" har intet tal. Så bruges skønnet i ml.
+    ingredienser: v.ingredienser.map((i) => ({
+      vare: i.vare, navn: i.navn ?? varer[i.vare]!.navn, valgfri: !!i.valgfri,
+      ...(i.maengde === null && i.enhed !== 'top op' ? { maengde: i.skoenMl ?? 1, enhed: 'ml' as const } : { maengde: i.maengde, enhed: i.enhed as Raekke['enhed'] }),
+    })),
+    trin: v.trin.map((x) => x.tekst), garniture: v.garniture === 'Ingen' ? '' : v.garniture, allergener: [...new Set(v.ingredienser.flatMap((i) => i.allergener ?? []))], hvorfor: '',
   };
 }
 
@@ -145,10 +151,10 @@ function Rediger({ e, af, claude }: { e?: EgenOpskrift; af?: string | null; clau
     kladde = null;
     if (k) {
       glem(form);
-      claudeStart = k;
+      saetHusket(CLAUDE, 'start', k);
     }
     const skolens = af ? findOpskrift(af) : undefined;
-    return e ? { udkast: e as OpskriftUdkast, oprindelse: e.oprindelse } : ((claude ? claudeStart : null) ?? { udkast: skolens && fraSkolen(skolens), oprindelse: 'egen' as const });
+    return e ? { udkast: e as OpskriftUdkast, oprindelse: e.oprindelse } : ((claude ? laesHusket<Start>(CLAUDE, 'start') : null) ?? { udkast: skolens && fraSkolen(skolens), oprindelse: 'egen' as const });
   });
   const [fraKladde] = useState(() => harKladde(form));
   const u = start.udkast;
@@ -156,7 +162,7 @@ function Rediger({ e, af, claude }: { e?: EgenOpskrift; af?: string | null; clau
   const [metode, saetMetode] = useHusket<Metode>(form, 'metode', u?.metode ?? 'ryst');
   const [glas, saetGlas] = useHusket<Glas>(form, 'glas', u?.glas ?? 'coupe');
   const [raekker, saetRaekker] = useHusket<Raekke[]>(form, 'raekker', 
-    u?.ingredienser.map((i) => ({ navn: i.navn, maengde: i.maengde === null ? '' : tal(i.maengde, 2), enhed: i.enhed, valgfri: i.valgfri, procent: i.procent === undefined ? '' : tal(i.procent) })) ?? [tomRaekke(), tomRaekke(), tomRaekke()],
+    u?.ingredienser.map((i) => ({ vare: i.vare, navn: i.navn, maengde: i.maengde === null ? '' : tal(i.maengde, 2), enhed: i.enhed, valgfri: i.valgfri, procent: i.procent === undefined ? '' : tal(i.procent) })) ?? [tomRaekke(), tomRaekke(), tomRaekke()],
   );
   const [trin, saetTrin] = useHusket(form, 'trin', u?.trin.join('\n') ?? '');
   const [garniture, saetGarniture] = useHusket(form, 'garniture', u?.garniture ?? '');
@@ -173,7 +179,7 @@ function Rediger({ e, af, claude }: { e?: EgenOpskrift; af?: string | null; clau
     const p = proevUdkast({
       navn, metode: metode === 'roer' ? 'rør' : metode, glas, garniture, hvorfor, type: u?.type ?? 'eget-forslag', kilde: u?.kilde ?? null,
       ingredienser: raekker.filter((r) => r.navn.trim() || r.maengde.trim()).map((r) => ({
-        navn: r.navn, enhed: r.enhed, valgfri: r.valgfri, maengde: r.maengde.trim() ? laesTal(r.maengde) : null, ...(r.procent.trim() && { procent: laesTal(r.procent) }),
+        navn: r.navn, vare: r.vare, enhed: r.enhed, valgfri: r.valgfri, maengde: r.maengde.trim() ? laesTal(r.maengde) : null, ...(r.procent.trim() && { procent: laesTal(r.procent) }),
       })),
       trin: trin.split('\n').map((x) => x.trim()).filter(Boolean),
       allergener: allergener.split(',').map((x) => x.trim()).filter(Boolean),
@@ -189,7 +195,7 @@ function Rediger({ e, af, claude }: { e?: EgenOpskrift; af?: string | null; clau
     gemmer.current = false;
     if (ok) {
       glem(form);
-      if (claude) claudeStart = null;
+      if (claude) glem(CLAUDE);
       location.replace(`#/egen/${id}`);
     }    else saetFejl('Opskriften kunne ikke gemmes. Telefonen mangler måske plads.');
   };
@@ -198,7 +204,7 @@ function Rediger({ e, af, claude }: { e?: EgenOpskrift; af?: string | null; clau
     <main>
       <Tilbage til={e ? `#/egen/${e.id}` : '#/opskrifter'} navn="Fortryd" ved={() => {
           glem(form);
-          if (claude) claudeStart = null;
+          if (claude) glem(CLAUDE);
         }} />
       <h1>{e ? 'Ret opskriften' : 'Ny opskrift'}</h1>
       {fraKladde && <Kladdelinje form={form} />}
@@ -211,7 +217,7 @@ function Rediger({ e, af, claude }: { e?: EgenOpskrift; af?: string | null; clau
         {raekker.map((r, i) => (
           <fieldset key={i} class="raekkefelt">
             <legend class="kun-laeser">Ingrediens {i + 1}</legend>
-            <input class="bred" placeholder="Ingrediens" aria-label="Ingrediens" list="varenavne" maxLength={80} value={r.navn} onInput={(x) => ret(i, { navn: x.currentTarget.value })} />
+            <input class="bred" placeholder="Ingrediens" aria-label="Ingrediens" list="varenavne" maxLength={80} value={r.navn} onInput={(x) => ret(i, { navn: x.currentTarget.value, vare: undefined })} />
             <input inputMode="decimal" placeholder="Mængde" aria-label="Mængde" value={r.maengde} onInput={(x) => ret(i, { maengde: x.currentTarget.value })} />
             <select aria-label="Enhed" value={r.enhed} onChange={(x) => ret(i, { enhed: x.currentTarget.value as Raekke['enhed'] })}>
               {ENHEDER.map((n) => (

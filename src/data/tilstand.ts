@@ -29,6 +29,12 @@ function saet(ny: Partial<Tilstand>) {
   lyttere.forEach((f) => f());
 }
 
+const obj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
+/** En ødelagt post må ikke vælte en hel skærm. Den bliver liggende i databasen, men vises ikke. */
+const brugbare = <T,>(poster: Record<string, T>, ok: (v: Record<string, unknown>) => boolean): Record<string, T> =>
+  Object.fromEntries(Object.entries(poster).filter(([, v]) => obj(v) && ok(v)));
+const tekster = (v: Record<string, unknown>, ...felter: string[]) => felter.every((f) => typeof v[f] === 'string');
+
 export async function indlaes() {
   const foer = aendring;
   try {
@@ -37,7 +43,11 @@ export async function indlaes() {
     ]);
     if (foer !== aendring) return void (await indlaes()); // Der blev gemt noget imens. Læs igen.
     ulaest = false;
-    saet({ indstillinger, skab, indkoeb, opskrifter, logbog, fejl: false });
+    saet({
+      indstillinger, skab, indkoeb, fejl: false,
+      opskrifter: brugbare(opskrifter, (v) => tekster(v, 'id', 'navn', 'metode', 'glas') && [v.ingredienser, v.trin, v.allergener].every(Array.isArray)),
+      logbog: brugbare(logbog, (v) => tekster(v, 'navn', 'dato', 'rettet') && Number.isInteger(v.stjerner) && Number(v.stjerner) >= 0 && Number(v.stjerner) <= 5),
+    });
   } catch (e) {
     console.error('Dine data kunne ikke læses', e);
     ulaest = true;
@@ -104,5 +114,8 @@ export async function gem(aendringer: { [B in Butik]?: Record<string, Butikker[B
     return false;
   }
 }
+
+/** Slår kun op i brugerens egne poster. Et navn som "constructor" i adressen må ikke ramme det, alle objekter har. */
+export const find = <T,>(poster: Record<string, T>, id: string): T | undefined => (Object.hasOwn(poster, id) ? poster[id] : undefined);
 
 export const har = (s: Tilstand['skab']) => new Set(Object.keys(s));

@@ -1038,6 +1038,6 @@ export const standard = (o: Opskrift): Version => o.versioner[standardVersion(o)
 
 export const findOpskrift = (id: string) => opskrifter.find((o) => o.id === id);
 
-const citrussaft = ['lime', 'citron', 'appelsinjuice'];
+const citrussaft = ['lime', 'citron', 'appelsinjuice', 'grapejuice'];
 /** Ingen af ingredienserne er citrussaft, og der klemmes ikke en skive over. Siger ikke noget om syre fra vin, kaffe eller bobler. */
 export const udenCitrussaft = (v: Version) => !v.ingredienser.some((x) => citrussaft.includes(x.vare)) && !v.trin.some((t) => /klem (limen?|citron(en)?|appelsin(en)?)\b/i.test(t.tekst));

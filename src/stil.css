@@ -52,7 +52,7 @@
 
 * { box-sizing: border-box; margin: 0; }
 /* Grundstørrelsen: skrift og luft følger den. Trykfelter er i px og bliver ved med at være store nok. */
-html { font-size: 81.25%; background: var(--bund); -webkit-text-size-adjust: 100%; }
+html { scroll-padding-bottom: calc(var(--menu) + 80px + env(safe-area-inset-bottom)); font-size: 81.25%; background: var(--bund); -webkit-text-size-adjust: 100%; }
 body {
   color: var(--tekst);
   font: 1.15rem/1.45 var(--broed);
@@ -101,7 +101,7 @@ section p + p { margin-top: 0.75rem; }
 .bund a {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   min-width: 0; height: var(--menu);
-  color: #ffffff; font-size: min(1rem, 3.7vw); font-weight: 500; text-decoration: none; white-space: nowrap;
+  color: #ffffff; font-size: max(13px, min(1rem, 3.7vw)); font-weight: 500; text-decoration: none; white-space: nowrap;
 }
 .bund a[aria-current] { background: #f6c81e; color: #17171a; font-weight: 700; }
 .bund a:focus-visible { outline-color: #17171a; outline-offset: -4px; box-shadow: inset 0 0 0 2px #ffffff; }
@@ -279,7 +279,7 @@ dialog .knap { margin-top: 0.75rem; }
 .felt > .lille { display: block; margin-top: 0.35rem; }
 .felt input, .felt select, .felt textarea, .raekkefelt input:not([type=checkbox]), .raekkefelt select, .tilfoej input, .besked-tekst {
   width: 100%; min-height: 54px; padding: 0.7rem 0.9rem;
-  border: 1px solid var(--streg); border-radius: 0; background: var(--flade); color: var(--tekst); font: inherit;
+  border: 1px solid var(--pen); border-radius: 0; background: var(--flade); color: var(--tekst); font: inherit;
 }
 textarea { display: block; resize: vertical; }
 .besked-tekst { font-size: 16px; line-height: 1.45; }
@@ -365,6 +365,12 @@ h1, h2, .knap, .chip { max-width: 100%; }
 /* Plakaten: scenen går helt ud til kanten, og titlen står på gulvet. */
 .scene { display: block; width: calc(100% + 2 * min(1.25rem, 24px)); height: auto; margin: 0 calc(-1 * min(1.25rem, 24px)) 0.75rem; }
 .medscene { padding-top: env(safe-area-inset-top); }
+.forhaandstrin { margin: 1rem 0; padding-left: 1.4rem; }
+.forhaandstrin li + li { margin-top: 0.4rem; }
+/* Telefonen på langs: tegningen må ikke skubbe navnet ud af skærmen. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .scene { max-height: 58vh; }
+}
 .medscene > .tilbage { position: absolute; z-index: 1; margin-top: 0.4rem; }
 main > h1 { text-transform: uppercase; }
 .skilt .overord { display: block; width: fit-content; font: 400 1.9rem/1 var(--plakat); color: var(--accent); text-transform: uppercase; letter-spacing: 0.02em; transform: rotate(-5deg); transform-origin: left bottom; }
@@ -440,3 +446,4 @@ button { border-radius: 0; }
 .tidsgruppe h2 { margin-top: 1.6rem; scroll-margin-top: 1rem; outline: none; }
 .chips.taette { gap: 6px; margin: 8px 0 0.6rem; }
 .taette .chip { flex: 1 1 auto; min-width: 48px; padding: 0 0.55rem; font-size: 1.05rem; }
+@media (orientation: landscape) and (max-height: 500px) { .forside .skilt { margin-top: 0; } }
