@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { flere } from '../src/indhold/flere';
 import { kendte } from '../src/indhold/kendte';
+import { tavlen } from '../src/indhold/tavlen';
 import { nye } from '../src/indhold/nye';
 import { mettesDrinks } from '../src/indhold/mette';
 import { findOpskrift, opskrifter, standard, udenCitrussaft } from '../src/indhold/opskrifter';
@@ -59,7 +60,7 @@ const facit: Record<string, [string, string]> = {
   alexander: ['30 cognac | 30 kakaolikoer | 30 floede', 'ryst'],
   'pisco-sour': ['60 pisco | 30 citron | 20 sirup | 1 stk aeg', 'ryst'],
 };
-const alleNye = [...flere, ...nye, ...kendte];
+const alleNye = [...flere, ...nye, ...kendte, ...tavlen];
 it('kun de kontrollerede står som bekræftet', () => {
   expect(alleNye.filter((o) => o.versioner.iba).map((o) => o.id).sort()).toEqual(Object.keys(facit).sort());
   for (const o of alleNye) for (const [v, d] of Object.entries(o.versioner)) expect(d.verificeret, `${o.id}/${v}`).toBe(v === 'iba');
@@ -73,7 +74,7 @@ describe.each(Object.entries(facit))('%s', (id, [maal, metode]) => {
   });
 });
 it('alle er ekstra, har unikt navn, en lektion og en tegning', () => {
-  expect(alleNye).toHaveLength(55);
+  expect(alleNye).toHaveLength(57);
   for (const o of alleNye) {
     expect(o.ekstra).toBe(true);
     expect(findLektion(o.lektion), o.id).toBeDefined();
@@ -101,4 +102,9 @@ it('gæsterne bærer højst tre flasker, og kun når der er noget at bære', () 
 });
 it('Mette kan lide Alexander og Irish Coffee, så de er ikke gæt', () => {
   for (const id of ['alexander', 'irish-coffee']) expect(mettesDrinks.find((m) => m.id === id)).not.toHaveProperty('gaet');
+});
+it('hele tavlen er med, og de nye siger, at målene er skolens', () => {
+  for (const id of ['wild-wild-west', 'havtorn', 'espresso-martini', 'white-russian', 'gin-tonic', 'irish-coffee', 'dark-n-stormy']) expect(findOpskrift(id), id).toBeDefined();
+  for (const o of tavlen) expect(o.versioner.skole!.noter!.join(' ')).toMatch(/målene er skolens bud/);
+  expect(mettesDrinks.some((m) => tavlen.some((o) => o.id === m.id))).toBe(false);
 });

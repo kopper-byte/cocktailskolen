@@ -379,6 +379,7 @@ export const nye: Opskrift[] = [
       },
     },
     udskiftninger: [{ fra: 'vodka', til: 'lys rom', tekst: 'Rundere og sødere. Samme mål.', skab: 'lys-rom' }],
+    varianter: [{ navn: 'Med mælk', tekst: 'Brug sødmælk i stedet for fløde. Samme mål. Den bliver lettere, og mælken blander sig med det samme.' }],
     lektion: '1.3',
   },
   {

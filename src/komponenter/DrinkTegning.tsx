@@ -3,7 +3,7 @@ import { useId } from 'preact/hooks';
 import type { Glas, Version } from '../indhold/typer';
 import { glasNavn } from './tegninger';
 
-type Pynt = 'lime' | 'citron' | 'appelsin' | 'citronskal' | 'limeskal' | 'appelsinskal' | 'mynte' | 'kirsebaer' | 'oliven' | 'boenner' | 'salt' | 'ananas' | 'agurk' | 'hindbaer' | 'passionsfrugt' | 'selleri' | 'frugt' | 'limeskiver' | 'appelsinskiver' | 'citronskiver' | 'ferskenskiver';
+type Pynt = 'lime' | 'citron' | 'appelsin' | 'citronskal' | 'limeskal' | 'appelsinskal' | 'mynte' | 'kirsebaer' | 'oliven' | 'boenner' | 'salt' | 'ananas' | 'agurk' | 'hindbaer' | 'passionsfrugt' | 'selleri' | 'frugt' | 'jordbaeris' | 'havtornis' | 'limeskiver' | 'appelsinskiver' | 'citronskiver' | 'ferskenskiver';
 interface Udseende {
   /** Væskens farve foroven og forneden. */
   farve: [string, string];
@@ -114,6 +114,8 @@ const udseende: Record<string, Udseende> = {
   'margarita-kande': { farve: ['#eaf0c4', '#d3df94'], pynt: ['limeskiver'] },
   'hyld-agurk-kande': { farve: ['#e4f1cb', '#c6dfa2'], pynt: ['agurk', 'mynte'] },
   'hindbaer-kande': { farve: ['#f58aa0', '#e2587a'], pynt: ['citronskiver', 'hindbaer'] },
+  'wild-wild-west': { farve: ['#f0687a', '#cf2f4c'], pynt: ['jordbaeris'] },
+  havtorn: { farve: ['#ffb347', '#f0861f'], pynt: ['havtornis', 'appelsin'] },
   'tranebaer-tonic': { farve: ['#f48fa2', '#cf3558'], pynt: ['lime'] },
 };
 export const harUdseende = (id: string) => Object.hasOwn(udseende, id);
@@ -123,7 +125,7 @@ const varefarve: Record<string, [string, number]> = {
   bourbon: ['#c8782a', 2], rye: ['#c06d26', 2], cognac: ['#c8782a', 2], 'moerk-rom': ['#6b3415', 3], 'lagret-rom': ['#c27a30', 2], campari: ['#d3281f', 6], aperol: ['#ff6d1f', 5],
   'soed-vermouth': ['#8e2f20', 3], kaffelikoer: ['#2f170c', 6], espresso: ['#2b150b', 8], hvidvin: ['#efe39a', 1], prosecco: ['#f1e8a8', 1], limoncello: ['#f8dc3c', 5], absint: ['#cfe29a', 2],
   lime: ['#d5e29c', 2], citron: ['#f1e7a0', 2], fersken: ['#fbb27c', 5], mynte: ['#bcd99a', 1], agurk: ['#c2e0a6', 1], aeg: ['#fbf1d8', 1], tranebaerjuice: ['#cf2c50', 6], grapesodavand: ['#f49a8b', 4],
-  vaniljevodka: ['#efe6cf', 1], passionslikoer: ['#f2a81d', 4], ferskenlikoer: ['#f3a26b', 3], maraschino: ['#e4ecdf', 0.5], violetlikoer: ['#6c55a3', 8], chartreuse: ['#8fae3c', 4], lillet: ['#ead98f', 1], kakaolikoer: ['#4b2816', 6], brombaerlikoer: ['#3b1433', 9], hindbaerlikoer: ['#7c1739', 8], kirsebaerlikoer: ['#7a1420', 7], 'irsk-whiskey': ['#c07a2c', 2], 'skotsk-whisky': ['#b56d22', 2], 'roeget-whisky': ['#8f5a1d', 2], pisco: ['#e9ecdf', 0.3], roedvin: ['#4d1020', 6], jaegermeister: ['#3a2010', 5], galliano: ['#f3d440', 4], energidrik: ['#ecd05a', 2], agurkelage: ['#d3dc7c', 2], 'irsk-floedelikoer': ['#d9b48c', 6], ferskenjuice: ['#fbb878', 5], 'groen-te': ['#dfe19a', 2], cola: ['#5a2c17', 4], tomatjuice: ['#c9341f', 6], passionsfrugt: ['#f3b12a', 5], basilikum: ['#a9cf6c', 4], kaffe: ['#2f170c', 8], kakao: ['#6a3a20', 9], brombaer: ['#6d1f4d', 8], ingefaer: ['#f0dfa4', 1], ingefaeroel: ['#ead392', 2], hindbaersirup: ['#d6284c', 8], grenadine: ['#cf2233', 7], solbaerlikoer: ['#6d1236', 9], honningsirup: ['#efb63a', 3], agavesirup: ['#e6c26a', 2], grapejuice: ['#f7a08c', 3], floede: ['#fbf3e2', 5], kokoscreme: ['#fff8e4', 5], ananasjuice: ['#f7d868', 3], appelsinjuice: ['#fca636', 4], mandelsirup: ['#f3ead6', 2], 'sort-te': ['#a4531f', 4], 'enebaer-te': ['#dfe0bd', 1],
+  vaniljevodka: ['#efe6cf', 1], passionslikoer: ['#f2a81d', 4], ferskenlikoer: ['#f3a26b', 3], maraschino: ['#e4ecdf', 0.5], violetlikoer: ['#6c55a3', 8], chartreuse: ['#8fae3c', 4], lillet: ['#ead98f', 1], kakaolikoer: ['#4b2816', 6], brombaerlikoer: ['#3b1433', 9], hindbaerlikoer: ['#7c1739', 8], kirsebaerlikoer: ['#7a1420', 7], 'irsk-whiskey': ['#c07a2c', 2], 'skotsk-whisky': ['#b56d22', 2], 'roeget-whisky': ['#8f5a1d', 2], pisco: ['#e9ecdf', 0.3], roedvin: ['#4d1020', 6], ribsbrus: ['#e8455c', 4], havtornbrus: ['#fba53a', 4], jaegermeister: ['#3a2010', 5], galliano: ['#f3d440', 4], energidrik: ['#ecd05a', 2], agurkelage: ['#d3dc7c', 2], 'irsk-floedelikoer': ['#d9b48c', 6], ferskenjuice: ['#fbb878', 5], 'groen-te': ['#dfe19a', 2], cola: ['#5a2c17', 4], tomatjuice: ['#c9341f', 6], passionsfrugt: ['#f3b12a', 5], basilikum: ['#a9cf6c', 4], kaffe: ['#2f170c', 8], kakao: ['#6a3a20', 9], brombaer: ['#6d1f4d', 8], ingefaer: ['#f0dfa4', 1], ingefaeroel: ['#ead392', 2], hindbaersirup: ['#d6284c', 8], grenadine: ['#cf2233', 7], solbaerlikoer: ['#6d1236', 9], honningsirup: ['#efb63a', 3], agavesirup: ['#e6c26a', 2], grapejuice: ['#f7a08c', 3], floede: ['#fbf3e2', 5], kokoscreme: ['#fff8e4', 5], ananasjuice: ['#f7d868', 3], appelsinjuice: ['#fca636', 4], mandelsirup: ['#f3ead6', 2], 'sort-te': ['#a4531f', 4], 'enebaer-te': ['#dfe0bd', 1],
   kirsebaersaft: ['#7c1527', 6], druesaft: ['#eee6ac', 1], hyldeblomst: ['#eceba6', 2], 'alkoholfri-bitter': ['#e4482a', 6], 'alkoholfri-bobler': ['#f1e8a8', 1],
 };
 const klar = '#e4eeee';
@@ -238,6 +240,14 @@ export function Drik({ id, version }: { id?: string; version: Version }) {
           <ellipse rx="11" ry="4.600" fill="#fff1cf" />
           <ellipse rx="9" ry="3.500" fill="#f2a31b" />
           <path d="M-5 0h.01M-1.500 -1.200h.01M2 .8h.01M5.500 -.4h.01M-1.800 1.700h.01" stroke="#3b1c14" stroke-width="2" stroke-linecap="round" />
+        </g>,
+      );
+    if (p === 'jordbaeris' || p === 'havtornis')
+      bag.push(
+        <g key={p} transform={`translate(${x1 + 17} ${y + 27}) rotate(-10)`}>
+          <rect x="-2.5" y="-46" width="5" height="16" rx="2" fill="#dcb47a" />
+          <path d="M-10 26 V-26 Q-10 -33 -4 -33 H4 Q10 -33 10 -26 V26 Z" fill={p === 'jordbaeris' ? '#ee5470' : '#f7a21f'} />
+          <path d="M3 -33 H4 Q10 -33 10 -26 V26 H3 Z" fill={p === 'jordbaeris' ? '#c93355' : '#d97f10'} />
         </g>,
       );
     if (p === 'selleri')
