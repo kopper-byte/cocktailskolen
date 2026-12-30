@@ -138,7 +138,7 @@ export function Opskrift({ rute }: { rute: Rute }) {
         <Ikon navn="tilbage" /> {o.familie === 'Shot' ? 'Shots' : o.familie === 'Kande' ? 'Kander' : 'Opskrifter'}
       </a>
       <DrinkScene id={id === 'alkoholfri' && !kunFri ? undefined : o.id} version={version} navn={o.navn} />
-      <Plakatnavn over={/-kande$/i.test(o.navn) || o.familie !== 'Kande' ? 'Lav en' : 'Lav en kande'} navn={o.navn} />
+      <Plakatnavn navn={o.navn} />
       <p class="intro">{o.kort}</p>
 
       {!kunFri && <div class="kontakt" role="group" aria-label="Vælg udgave">

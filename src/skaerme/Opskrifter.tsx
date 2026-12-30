@@ -8,7 +8,7 @@ import { DrinkTegning } from '../komponenter/DrinkTegning';
 import { laengsteOrd } from '../komponenter/Plakatnavn';
 import { Scene } from '../komponenter/Scene';
 import { Hjemmeskaerm } from '../komponenter/smaating';
-import { Ikon, metodeNavn } from '../komponenter/tegninger';
+import { Ikon } from '../komponenter/tegninger';
 import { Valgknap, valgteIds } from './Plan';
 import { egenMaerke } from './Egen';
 
@@ -33,6 +33,8 @@ export function Opskrifter() {
   const [mild, saetMild] = useState(sidsteMild);
   const [fri, saetFri] = useState(sidsteFri);
   const [tid, saetTid] = useState(sidsteTid);
+  const [aaben, saetAaben] = useState<'vis' | 'sorter' | null>(null);
+  const vist = [familie, mild && 'Uden citrussaft', fri && 'Uden alkohol'].filter(Boolean);
   sidsteTid = tid;
   sidsteFri = fri;
   sidsteMild = mild;
@@ -63,9 +65,7 @@ export function Opskrifter() {
                 <span>
                   <strong style={`--tegn:${laengsteOrd(o.navn)}`}>{o.navn}</strong>
                   <span class="daempet lille">{o.kort}</span>
-                  <span class="lille maerkelinje">
-                    {(tid && tidMaerke(o.id)) || `${o.familie} · ${metodeNavn[v.metode]}`}
-                  </span>
+                  {tid && tidMaerke(o.id) && <span class="lille maerkelinje">{tidMaerke(o.id)}</span>}
                 </span>
               </a>
               <Valgknap id={o.id} navn={o.navn} />
@@ -79,32 +79,14 @@ export function Opskrifter() {
   return (
     <main class={antalValgt ? 'medscene forside medbjaelke' : 'medscene forside'}>
       <Scene navn="forside" />
-      <div class="skilt" aria-hidden="true">
-        <span class="overord">Cocktail</span>
-        <span class="plakatord">skolen</span>
-      </div>
+      <p class="plakatord" aria-hidden="true">Cocktailskolen</p>
       <h1 class="kun-laeser">Opskrifter</h1>
       <Hjemmeskaerm />
-      <p class="intro">Sæt flueben ved det, du vil lave. Så laver appen indkøbslisten.</p>
-      <div class="genveje">
-        <a class="knap" href="#/smag" aria-label="Find en drink efter smag">
-          Efter smag
-        </a>
-        <a class="knap" href="#/shots">
-          Shots
-        </a>
-        <a class="knap" href="#/kander">
-          Kander
-        </a>
-        <a class="knap sekundaer" href="#/barskab/mette?fra=opskrifter">
-          Mettes knap
-        </a>
-        <a class="knap sekundaer" href="#/claude/spoerg">
-          Spørg Claude
-        </a>
-        <a class="knap sekundaer" href="#/egen/ny">
-          Opret egen
-        </a>
+      <div class="genveje" role="group" aria-label="Genveje">
+        <a href="#/smag">Efter smag</a>
+        <a href="#/shots">Shots</a>
+        <a href="#/kander">Kander</a>
+        <a href="#/barskab/mette?fra=opskrifter">Mette</a>
       </div>
       <label class="soeg">
         <Ikon navn="soeg" />
@@ -116,31 +98,42 @@ export function Opskrifter() {
           onInput={(e) => saetSoeg(e.currentTarget.value)}
         />
       </label>
-      <div class="chips taette" role="group" aria-label="Vælg familie">
-        <button class="chip" aria-pressed={!familie && !mild && !fri} onClick={() => { saetFamilie(null); saetMild(false); saetFri(false); }}>
-          Alle
+      <div class="visning">
+        <button aria-expanded={aaben === 'vis'} onClick={() => saetAaben(aaben === 'vis' ? null : 'vis')}>
+          Vis: <strong>{vist.join(', ') || 'Alle'}</strong> <Ikon navn="ned" />
         </button>
-        {familier.map((f) => (
-          <button key={f} class="chip" aria-pressed={familie === f} onClick={() => saetFamilie(familie === f ? null : f)}>
-            {f}
+        <button aria-expanded={aaben === 'sorter'} onClick={() => saetAaben(aaben === 'sorter' ? null : 'sorter')}>
+          Sortér: <strong>{tid ? 'Årgang' : 'Navn'}</strong> <Ikon navn="ned" />
+        </button>
+      </div>
+      {aaben === 'vis' && (
+        <div class="chips" role="group" aria-label="Vælg familie">
+          <button class="chip" aria-pressed={!familie && !mild && !fri} onClick={() => { saetFamilie(null); saetMild(false); saetFri(false); }}>
+            Alle
           </button>
-        ))}
-        <button class="chip" aria-pressed={mild} onClick={() => saetMild(!mild)}>
-          Uden citrussaft
-        </button>
-        <button class="chip" aria-pressed={fri} onClick={() => saetFri(!fri)}>
-          Uden alkohol
-        </button>
-      </div>
-      <div class="sortering" role="group" aria-label="Sortér efter">
-        <span class="lille" aria-hidden="true">Sortér</span>
-        <button class="chip" aria-pressed={!tid} onClick={() => saetTid(false)}>
-          Navn
-        </button>
-        <button class="chip" aria-pressed={tid} onClick={() => saetTid(true)}>
-          Årgang
-        </button>
-      </div>
+          {familier.map((f) => (
+            <button key={f} class="chip" aria-pressed={familie === f} onClick={() => saetFamilie(familie === f ? null : f)}>
+              {f}
+            </button>
+          ))}
+          <button class="chip" aria-pressed={mild} onClick={() => saetMild(!mild)}>
+            Uden citrussaft
+          </button>
+          <button class="chip" aria-pressed={fri} onClick={() => saetFri(!fri)}>
+            Uden alkohol
+          </button>
+        </div>
+      )}
+      {aaben === 'sorter' && (
+        <div class="chips" role="group" aria-label="Sortér efter">
+          <button class="chip" aria-pressed={!tid} onClick={() => saetTid(false)}>
+            Navn
+          </button>
+          <button class="chip" aria-pressed={tid} onClick={() => saetTid(true)}>
+            Årgang
+          </button>
+        </div>
+      )}
       {tid && (
         <>
           <p class="lille daempet">Efter hvornår de blev opfundet, ældste først. Årstallene er fra Difford's Guide og er holdt op mod Wikipedia. Mange er cirka, for bartendere skrev sjældent noget ned.</p>
@@ -163,7 +156,7 @@ export function Opskrifter() {
       {egne.length > 0 && (
         <section class="egne">
           <h2>Dine egne</h2>
-          <ul class="liste snor">
+          <ul class="liste">
             {egne.map((e) => (
               <li key={e.id} class="medvalg">
                 <a href={`#/egen/${e.id}`} class="raekke">
@@ -184,13 +177,13 @@ export function Opskrifter() {
       )}
       {egne.length > 0 && fundne.length > 0 && <h2 class="mellemrum">Skolens</h2>}
       {!tid ? (
-        <ul class="liste snor">{fundne.map(raekke)}</ul>
+        <ul class="liste">{fundne.map(raekke)}</ul>
       ) : (
         grupper.map((g) => (
           <section key={g.navn} class="tidsgruppe">
             <h2 id={`tid-${g.navn.slice(0, 4)}`} tabIndex={-1}>{g.navn}</h2>
             {g.navn === UDEN && <p class="lille daempet">Skolens egne drinks, og dem, hvor vi ikke har fundet et sikkert årstal.</p>}
-            <ul class="liste snor">{g.drinks.map(raekke)}</ul>
+            <ul class="liste">{g.drinks.map(raekke)}</ul>
           </section>
         ))
       )}

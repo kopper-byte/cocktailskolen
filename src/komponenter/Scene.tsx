@@ -190,7 +190,7 @@ const Appelsin = ({ x, y }: { x: number; y: number }) => (
 /** Byen bag baren. Om aftenen er der lys i vinduerne (se .aften i stil.css). */
 const By = ({ y }: { y: number }) => (
   <g>
-    <circle class="aften" cx="338" cy={y - 62} r="13" fill="#f3e3b0" />
+    <circle class="aften" cx="338" cy={y - 34} r="13" fill="#f3e3b0" />
     {[34, 26, 40, 30, 38, 24, 42, 30, 36, 26, 40, 30, 38, 26, 40, 30].map((h, i) => {
       const x = i * 25 - 4;
       return (
@@ -216,7 +216,7 @@ const gaester = {
 } satisfies Record<string, Gaest>;
 
 const Ramme = ({ h, navn, children, klasse = 'scene' }: { h: number; navn?: string; children: ComponentChildren; klasse?: string }) => (
-  <svg class={klasse} viewBox={`0 0 390 ${h}`} role={navn ? 'img' : undefined} aria-label={navn} aria-hidden={navn ? undefined : 'true'}>
+  <svg class={klasse} viewBox={`0 0 390 ${h}`} role={navn ? 'img' : undefined} aria-label={navn} aria-hidden={navn ? undefined : 'true'} style={h < 122 ? `height:${h - 16}px` : undefined}>
     {children}
   </svg>
 );
@@ -236,9 +236,9 @@ const Shaker = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
 const reol: Farvepar[] = [['#dfe9ea', BLAA], [ROED, HVID], ['#7a4a1c', GUL], ['#2e6b45', HVID], ['#4d1b1b', GUL], ['#f08a1c', BLAEK], ['#f3e3a0', '#2e6b45']];
 
 const scener = {
-  /** Baren med nogle få gæster. Tjeneren har tabt en appelsin, og gravhunden er på den. */
+  /** Baren med nogle få gæster og en gravhund. */
   forside: (
-    <>
+    <g transform="translate(0 -42)">
       <By y={92} />
       <Person g={gaester.roed} x={36} y={196} s={1.2} arm="skaal" skaal={ROED} />
       <Person g={gaester.bowler} x={80} y={202} s={1.2} venstre="hofte" />
@@ -246,11 +246,8 @@ const scener = {
       <Person g={tjener} x={204} y={212} s={1.36} arm="bakke" bakke />
       <Person g={gaester.graa} x={304} y={202} s={1.2} arm="hofte" vend />
       <Person g={gaester.gul} x={350} y={197} s={1.2} arm="skaal" skaal={ROED} vend />
-      <Streg d="M390 226 C300 250 300 320 390 344" w={0.9} />
-      <Streg d="M212 224 C176 252 206 298 262 297 S 322 292 336 290" />
-      <Gravhund x={262} y={292} />
-      <Appelsin x={342} y={284} />
-    </>
+      <Gravhund x={262} y={216} s={0.72} />
+    </g>
   ),
   barskab: (
     <>
@@ -316,7 +313,7 @@ const scener = {
     </>
   ),
 };
-const hoejder: Record<SceneNavn, number> = { forside: 330, barskab: 196, vaerktoej: 196, logbog: 196, skole: 196, hund: 88 };
+const hoejder: Record<SceneNavn, number> = { forside: 180, barskab: 196, vaerktoej: 196, logbog: 196, skole: 196, hund: 88 };
 export type SceneNavn = keyof typeof scener;
 
 /** Pynt øverst på en side. Siden kan bruges uden den, så skærmlæsere springer den over. */

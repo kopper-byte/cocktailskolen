@@ -2,7 +2,7 @@
 
 Dansk webapp (PWA), der lærer dig at lave cocktails. Virker offline. Ingen login, ingen server, ingen sporing.
 
-Version 2.14.0. 8 moduler med 24 lektioner, 115 opskrifter (13 kernedrinks, 78 ekstra drinks, 16 shots og 8 kander), en smagsvælger, en farvetegning af hver, barskab, Spørg Claude, egne opskrifter, ret min drink, beregner, indkøbsliste ud fra valgte drinks og logbog.
+Version 2.15.0. 8 moduler med 24 lektioner, 115 opskrifter (13 kernedrinks, 78 ekstra drinks, 16 shots og 8 kander), en smagsvælger, en farvetegning af hver, barskab, Spørg Claude, egne opskrifter, ret min drink, beregner, indkøbsliste ud fra valgte drinks og logbog.
 
 ## Appen på nettet
 

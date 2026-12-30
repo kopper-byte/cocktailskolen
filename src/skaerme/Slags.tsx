@@ -18,7 +18,7 @@ export function Slags({ familie }: { familie: 'Shot' | 'Kande' }) {
   const alle = opskrifter.filter((o) => o.familie === familie).sort((a, b) => a.navn.localeCompare(b.navn, 'da'));
   const fri = (o: Opskrift) => standardVersion(o) === 'alkoholfri';
   const liste = (os: Opskrift[]) => (
-    <ul class="liste snor">
+    <ul class="liste">
       {os.map((o) => {
         const v = standard(o);
         return (

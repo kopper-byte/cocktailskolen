@@ -55,6 +55,7 @@ const ikoner = {
   vaerktoej: 'M6 3 H18 L13.5 11.5 H10.5 Z M10.5 11.5 L7.5 21 H16.5 L13.5 11.5',
   logbog: 'M6 3 H19 V21 H6 Z M6 3 V21 M9.5 8 H15.5 M9.5 12 H15.5 M9.5 16 H13',
   tilbage: 'M15 5 L8 12 L15 19',
+  ned: 'M6 9 L12 15 L18 9',
   luk: 'M6 6 L18 18 M18 6 L6 18',
   soeg: 'M10.5 4 a6.5 6.5 0 1 0 0 13 a6.5 6.5 0 1 0 0 -13 M15.3 15.3 L20 20',
   link: 'M9 6 H5 V19 H18 V15 M13 5 H19 V11 M19 5 L11 13',

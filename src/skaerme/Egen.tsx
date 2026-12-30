@@ -54,7 +54,7 @@ function Vis({ e, rute }: { e: EgenOpskrift; rute: Rute }) {
     <main class="medscene">
       <Tilbage til="#/opskrifter" navn="Opskrifter" />
       <DrinkScene version={v} navn={e.navn} />
-      <Plakatnavn over="Din egen" navn={e.navn} />
+      <Plakatnavn navn={e.navn} />
       <p class="maerke">{egenMaerke(e)}</p>
       {e.oprindelse === 'claude' && <KildeLinje kilde={e.kilde} type={e.type} />}
       <div class="tjekliste">

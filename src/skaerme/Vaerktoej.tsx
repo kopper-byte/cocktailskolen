@@ -3,6 +3,7 @@ import { Scene } from '../komponenter/Scene';
 const vaerktoejer = [
   ['#/vaerktoej/ret', 'Ret min drink', 'For sur, for sød eller bare kedelig.'],
   ['#/vaerktoej/beregner', 'Balanceberegner', 'Volumen, styrke og genstande.'],
+  ['#/egen/ny', 'Opret egen', 'Skriv din egen opskrift ind.'],
   ['#/claude/spoerg', 'Spørg Claude', 'Få en opskrift, og hent den ind i appen.'],
   ['#/claude/hent', 'Hent fra Claude', 'Sæt et svar ind. Virker også uden net.'],
   ['#/vaerktoej/ordbog', 'Ordbog', 'De ord, bartendere bruger uden at forklare dem.'],

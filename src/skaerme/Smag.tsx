@@ -123,11 +123,11 @@ export function Smag() {
           </h2>
           {valg.styrke === 'fri' && <p class="lille daempet">Smagen er vurderet ud fra udgaven med alkohol, hvis drinken har en. Den alkoholfri kan smage lidt anderledes.</p>}
           {valg.mild && <p class="lille daempet">Vin, frugt og sodavand kan stadig være syrlige. Det gælder især havtorn og passionsfrugt.</p>}
-          <ul class="liste snor">{(bedst.length ? bedst : andre).map(linje)}</ul>
+          <ul class="liste">{(bedst.length ? bedst : andre).map(linje)}</ul>
           {bedst.length > 0 && andre.length > 0 && (
             <>
               <h2 class="mellemrum">Det kommer tæt på</h2>
-              <ul class="liste snor">{andre.map(linje)}</ul>
+              <ul class="liste">{andre.map(linje)}</ul>
             </>
           )}
           {vist.length < fundet.length && (
