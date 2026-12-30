@@ -1,7 +1,7 @@
-import { findOpskrift } from '../indhold/opskrifter';
+import { findOpskrift, opskrifter } from '../indhold/opskrifter';
 import { findSkabsvare } from '../indhold/skab';
 import { genkend } from '../logik/genkend';
-import { proevUdkast } from '../logik/claude';
+import { findDublet, ledigtNavn, proevUdkast } from '../logik/claude';
 import { BUTIKKER, hentAlle, rensIndstillinger, skriv, type Butik, type Butikker } from './db';
 
 type Data = { [B in Butik]: Record<string, Butikker[B]> };
@@ -25,7 +25,7 @@ const laes: { [B in Butik]: (v: unknown, id: string) => Butikker[B] | undefined 
   },
   fremskridt: (v) =>
     obj(v) && tal(v.rigtige, 0, 50) && talliste(v.forkerte) && str(v.dato, 40)
-      ? { rigtige: v.rigtige, forkerte: v.forkerte, dato: v.dato, ...(talliste(v.tjek) && { tjek: v.tjek }) }
+      ? { rigtige: v.rigtige, forkerte: v.forkerte, dato: v.dato, ...(talliste(v.tjek) && { tjek: v.tjek }), ...(Array.isArray(v.drillede) && v.drillede.length <= 50 && v.drillede.every((d) => str(d, 20)) && { drillede: v.drillede as string[] }) }
       : undefined,
   skab: (v, id) => (obj(v) && (v.status === 'har' || v.status === 'naesten') && str(v.rettet, 40) && findSkabsvare(id) ? { status: v.status, rettet: v.rettet } : undefined),
   indkoeb: (v) =>
@@ -36,9 +36,14 @@ const laes: { [B in Butik]: (v: unknown, id: string) => Butikker[B] | undefined 
     if (!obj(v) || !str(v.oprettet, 40) || !str(v.rettet, 40)) return undefined;
     const p = proevUdkast(v);
     if (!p.ok) return undefined;
+    const navne = opskrifter.map((o) => o.navn);
+    const { navn, ingredienser } = p.fundet.udkast;
     return {
       ...p.fundet.udkast,
-      ingredienser: p.fundet.udkast.ingredienser.map((i) => ({ ...i, vare: genkend(i.navn) })),
+      // Ingen må komme ind under navnet på en af skolens.
+      navn: findDublet(navn, navne, []) ? ledigtNavn(navn, navne) : navn,
+      // Brugerens egne varianter har varen med. Fra Claude gælder kun det, appen selv genkender.
+      ingredienser: v.oprindelse === 'egen' ? ingredienser : ingredienser.map((i) => ({ ...i, vare: genkend(i.navn) })),
       id,
       oprindelse: v.oprindelse === 'egen' ? 'egen' : 'claude',
       verificeret: false,
@@ -56,6 +61,8 @@ const laes: { [B in Butik]: (v: unknown, id: string) => Butikker[B] | undefined 
       : undefined,
   fotos: (v) => (typeof v === 'string' && v.length < 4_000_000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v) ? v : undefined),
 };
+
+const MAX_POSTER = 5000;
 
 export type Importsvar = { ok: true; nye: number; sprunget: number; afvist: number } | { ok: false; fejl: string };
 
@@ -75,6 +82,7 @@ export async function importer(raa: string): Promise<Importsvar> {
   let nye = 0;
   let sprunget = 0;
   let afvist = 0;
+  for (const b of BUTIKKER) if (obj(fil.data[b]) && Object.keys(fil.data[b] as object).length > MAX_POSTER) return { ok: false, fejl: 'Der er for meget i filen til, at den kan være en kopi fra appen.' };
   const tid = (v: unknown) => (obj(v) ? String(v.rettet ?? v.dato ?? '') : '');
 
   for (const b of BUTIKKER) {
@@ -94,6 +102,8 @@ export async function importer(raa: string): Promise<Importsvar> {
       } else sprunget++;
     }
   }
+  // Mangler fotoet i filen, må notatet ikke love et.
+  for (const [id, p] of Object.entries((skrives.logbog ?? {}) as Data['logbog'])) if (p.foto && !skrives.fotos?.[id] && !Object.hasOwn(nu.fotos, id)) skrives.logbog![id] = { ...p, foto: false };
   await skriv(skrives as Parameters<typeof skriv>[0]);
   return { ok: true, nye, sprunget, afvist };
 }

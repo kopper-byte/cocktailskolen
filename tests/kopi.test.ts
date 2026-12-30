@@ -65,3 +65,22 @@ describe('sikkerhedskopi', () => {
     expect(r).toEqual({ ok: true, nye: 1, sprunget: 0, afvist: 7 });
   });
 });
+
+it('drillespørgsmål, varer og skolens navne holder i en kopi', async () => {
+  const fil = (data: object) => JSON.stringify({ format: 'cocktailskolen-data', version: 1, data });
+  const o = { navn: 'Daiquiri', type: 'eget-forslag', kilde: null, metode: 'ryst', glas: 'coupe', ingredienser: [{ navn: 'rom fra Jamaica', maengde: 50, enhed: 'ml', valgfri: false, vare: 'lagret-rom' }], trin: ['Ryst.'], garniture: '', allergener: [], hvorfor: '', oprettet: '2030-01-01', rettet: '2030-01-01', verificeret: true };
+  const r = await importer(fil({
+    opskrifter: { 'k-egen': { ...o, oprindelse: 'egen' }, 'k-claude': { ...o, oprindelse: 'claude' } },
+    fremskridt: { 'modul-7': { rigtige: 4, forkerte: [0], dato: '2030-01-01', drillede: ['1.1#0'] } },
+    logbog: { 'k-log': { navn: 'x', dato: '2030-01-01', stjerner: 3, noter: '', aendringer: '', naeste: '', rettet: '2030-01-01', foto: true } },
+  }));
+  expect(r).toMatchObject({ ok: true, nye: 4, afvist: 0 });
+  const ud = JSON.parse(await eksporter()).data;
+  expect(ud.opskrifter['k-egen']).toMatchObject({ navn: 'Daiquiri (variant)', verificeret: false });
+  expect(ud.opskrifter['k-egen'].ingredienser[0].vare).toBe('lagret-rom');
+  expect(ud.opskrifter['k-claude'].ingredienser[0].vare).toBeUndefined();
+  expect(ud.fremskridt['modul-7'].drillede).toEqual(['1.1#0']);
+  expect(ud.logbog['k-log'].foto).toBe(false);
+  const mange = Object.fromEntries(Array.from({ length: 5001 }, (_, i) => [`m${i}`, {}]));
+  expect((await importer(fil({ logbog: mange }))).ok).toBe(false);
+});

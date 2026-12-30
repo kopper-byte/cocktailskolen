@@ -2,7 +2,7 @@
 
 Dansk webapp (PWA), der lærer dig at lave cocktails. Virker offline. Ingen login, ingen server, ingen sporing.
 
-Version 2.13.1. 8 moduler med 24 lektioner, 115 opskrifter (13 kernedrinks, 78 ekstra drinks, 16 shots og 8 kander), en smagsvælger, en farvetegning af hver, barskab, Spørg Claude, egne opskrifter, ret min drink, beregner, indkøbsliste ud fra valgte drinks og logbog.
+Version 2.14.0. 8 moduler med 24 lektioner, 115 opskrifter (13 kernedrinks, 78 ekstra drinks, 16 shots og 8 kander), en smagsvælger, en farvetegning af hver, barskab, Spørg Claude, egne opskrifter, ret min drink, beregner, indkøbsliste ud fra valgte drinks og logbog.
 
 ## Appen på nettet
 
@@ -18,7 +18,7 @@ På iPhone (iOS 16 eller nyere): Åbn adressen i Safari, tryk på Del, og vælg 
 
 **Skift ikke navn på projektet.** Det, du gemmer i appen, hører til adressen. En ny adresse giver en tom app.
 
-Der er ingen knapper til sikkerhedskopi. Rydder du browserens data for siden, eller skifter du telefon, er barskab, logbog og egne opskrifter væk. Koden ligger stadig i `src/data/kopi.ts`, hvis knapperne skal tilbage.
+Skifter du telefon, eller rydder du browserens data for siden, er barskab, logbog og egne opskrifter væk. Gem derfor en kopi under **Værktøj → Sikkerhedskopi**, og hent den ind samme sted på den nye telefon.
 
 ## Udvikling
 

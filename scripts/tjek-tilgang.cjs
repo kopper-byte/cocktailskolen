@@ -5,7 +5,7 @@ const T={html:'text/html',js:'text/javascript',css:'text/css',png:'image/png',we
 const U='http://localhost:4195/';
 http.createServer((q,s)=>{const f='dist'+(q.url.split('?')[0]==='/'?'/index.html':q.url.split('?')[0]);if(!fs.existsSync(f))return s.writeHead(404).end();s.writeHead(200,{'Content-Type':T[f.split('.').pop()]}).end(fs.readFileSync(f))}).listen(4195,async()=>{
 const b=await chromium.launch();
-const ruter=['skole','skole/1.1','skole/4.2','skole/proeve/3','opskrifter','opskrifter/whiskey-sour','opskrifter/margarita?v=alkoholfri','opskrifter/mojito/lav?n=2','barskab','barskab/indkoeb','barskab/start','barskab/plan','barskab/mette','smag','shots','kander','vaerktoej','vaerktoej/ret','vaerktoej/beregner','vaerktoej/ordbog','logbog','logbog/ny','claude/spoerg','claude/hent','egen/ny?af=daiquiri','findesikke'];
+const ruter=['skole','skole/1.1','skole/4.2','skole/proeve/3','opskrifter','opskrifter/whiskey-sour','opskrifter/margarita?v=alkoholfri','opskrifter/mojito/lav?n=2','barskab','barskab/indkoeb','barskab/start','barskab/plan','barskab/mette','smag','shots','kander','vaerktoej','vaerktoej/ret','vaerktoej/beregner','vaerktoej/ordbog','vaerktoej/kopi','logbog','logbog/ny','claude/spoerg','claude/hent','egen/ny?af=daiquiri','findesikke'];
 async function ny(o){const c=await b.newContext({serviceWorkers:'block',...o});const p=await c.newPage();p.setDefaultTimeout(6000);
  await p.goto(U+'#/vaerktoej');await p.waitForTimeout(150);await require('./lager.cjs').skriv(p,JSON.parse(require('fs').readFileSync(KOPI,'utf8')));return p}
 const gaa=async(p,h)=>{await p.goto(U+'#/'+h);await p.waitForTimeout(90)};

@@ -11,6 +11,7 @@ import { ClaudeKort, Hent, Spoerg } from './skaerme/Claude';
 import { Egen } from './skaerme/Egen';
 import { Beregner, RetDrink } from './skaerme/Hjaelp';
 import { Lav } from './skaerme/Lav';
+import { Kopi } from './skaerme/Kopi';
 import { Logbog } from './skaerme/Logbog';
 import { IkkeFundet, Opskrift } from './skaerme/Opskrift';
 import { Opskrifter } from './skaerme/Opskrifter';
@@ -95,6 +96,7 @@ function App() {
     if (a === 'logbog') return <Logbog key={forfra} rute={rute} />;
     if (a === 'vaerktoej') {
       if (b === 'ordbog') return <Ordbog />;
+      if (b === 'kopi') return <Kopi />;
       if (b === 'ret') return <RetDrink />;
       if (b === 'beregner') return <Beregner key={location.hash} rute={rute} />;
       return <Vaerktoej />;

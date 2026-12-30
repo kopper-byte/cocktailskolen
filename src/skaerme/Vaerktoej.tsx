@@ -6,6 +6,7 @@ const vaerktoejer = [
   ['#/claude/spoerg', 'Spørg Claude', 'Få en opskrift, og hent den ind i appen.'],
   ['#/claude/hent', 'Hent fra Claude', 'Sæt et svar ind. Virker også uden net.'],
   ['#/vaerktoej/ordbog', 'Ordbog', 'De ord, bartendere bruger uden at forklare dem.'],
+  ['#/vaerktoej/kopi', 'Sikkerhedskopi', 'Gem dine ting i en fil, fx før du skifter telefon.'],
 ] as const;
 
 export function Vaerktoej() {
